@@ -170,3 +170,14 @@ for name, pat in [('Raw kitchen', '3af7ac27*'), ('MP-MJ kitchen', '3925d456*'), 
                    'same_as_prior': (sum(1 for k in n if k in o and n[k] == o[k] and n[k] not in (None, 0)) if m == '2026-11' else None)})
 dump('stock_counts.json', so)
 print('ok', len(suppliers), len(cons), len(res), len(codes), so)
+
+# ---- payments by bank / method, from the iSeller transaction export (refunds are negative) ----
+LABEL = {'BCA CC': ('BCA', 'Card'), 'BNI CC': ('BNI', 'Card'), 'BRI CC': ('BRI', 'Card'), 'MANDIRI CC': ('Mandiri', 'Card'),
+         'BCA TRX': ('BCA', 'Bank transfer'), 'Tunai': ('Cash', 'Cash'), 'iSeller Pay - iSeller Pay QRIS': ('QRIS', 'QRIS'),
+         'VOUCHER 100K': ('Voucher', 'Voucher & other'), 'VOUCHER 50K': ('Voucher', 'Voucher & other'), 'MKT': ('Marketing', 'Voucher & other')}
+t['month'] = t['m']
+pb = []
+for (m, meth), g in t[t.month.isin(MONTHS)].groupby(['month', 'Metode Pembayaran']):
+    bank, kind = LABEL.get(meth, (meth, 'Voucher & other'))
+    pb.append({'month': m, 'method': meth, 'bank': bank, 'kind': kind, 'value': round(float(g['Total Transaksi'].sum())), 'bills': int((g['Jenis'] == 'Penjualan').sum())})
+dump('payments_by_bank.json', pb)

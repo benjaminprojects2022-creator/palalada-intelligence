@@ -22,8 +22,7 @@ export function Executive({ month }: { month: string }) {
     <div className="page">
       <div className="page__intro">
         <p className="eyebrow">Executive overview · {MONTH_NAMES[month]}</p>
-        <h1 className="page__title">Net revenue {rpM(b.net)}, {int(b.bills)} bills, {b.covers != null ? `${int(b.covers)} covers` : 'covers not recorded'}</h1>
-        <p className="page__lead">All amounts in IDR. Net revenue is the POS Penjualan Bersih, after discounts. F&B cost is the recipe (HPP) cost, marked Partial because some items have no HPP. PB1 tax, service charge, labour, utilities, rent and profit are handled by Finance and are not part of this app.</p>
+        <h1 className="page__title">Net revenue {rpM(b.net)}, {int(b.bills)} bills, {b.covers != null ? `${int(b.covers)} pax` : 'pax not recorded'}</h1>
       </div>
 
       <div className="kpis">
@@ -76,7 +75,7 @@ export function Executive({ month }: { month: string }) {
         </Panel>
         <Panel title="What this month's figures cover" sub="Data status for the headline numbers.">
           <ul className="statuslist">
-            <li><StatusBadge status="available" /> Revenue, bills, covers, sales mix, group bills</li>
+            <li><StatusBadge status="available" /> Revenue, bills, pax, sales mix, group bills</li>
             <li><StatusBadge status="partial" /> F&B cost uses recipe cost (HPP) and set-menu costing; bottled drinks, beer and wine have no HPP</li>
             <li><StatusBadge status={b.purchasing == null ? 'na' : 'available'} /> Purchasing {b.purchasing == null ? 'report not available' : `${rpM(b.purchasing)} (suppliers + petty cash)`}</li>
             <li><StatusBadge status="not_applicable" /> PB1, service charge, labour, utilities, rent and profit: handled by Finance</li>

@@ -89,3 +89,17 @@ export function menuClassOf(item: string, month = '2026-11') {
   for (const c of ['Food', 'Beverage', 'Coffee']) { const r = menuEng(month, c).rows.find((x) => x.item === item); if (r) return r.cls; }
   return null;
 }
+
+// ---------- payments by bank ----------
+import banksRaw from '../data/payments_by_bank.json';
+type BankRow = { month: string; method: string; bank: string; kind: string; value: number; bills: number };
+const bankRows = banksRaw as BankRow[];
+export function paymentsByBank(month: string) {
+  const out = new Map<string, { label: string; bank: string; value: number; bills: number }>();
+  for (const r of bankRows.filter((x) => x.month === month)) {
+    const label = r.kind === 'Card' ? `${r.bank} card` : r.kind === 'Bank transfer' ? `${r.bank} transfer` : r.bank;
+    const o = out.get(label) ?? { label, bank: r.bank, value: 0, bills: 0 };
+    o.value += r.value; o.bills += r.bills; out.set(label, o);
+  }
+  return [...out.values()].sort((a, b) => b.value - a.value);
+}

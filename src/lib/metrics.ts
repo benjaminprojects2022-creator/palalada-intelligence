@@ -80,7 +80,7 @@ export function executiveKpis(m: string): Kpi[] {
     k({ id: 'net', label: 'Net revenue', value: b.net, pv: p?.net, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Penjualan Bersih: after discounts' }),
     k({ id: 'gross', label: 'Gross revenue', value: b.gross, pv: p?.gross, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Before discounts' }),
     k({ id: 'bills', label: 'Transactions', value: b.bills, pv: p?.bills, fmt: 'int', status: 'available', source: SOURCES.trx, better: 'up', note: 'Paid bills; Rp 0 and refunded bills excluded' }),
-    k({ id: 'covers', label: 'Covers', value: b.covers, pv: p?.covers, fmt: 'int', status: b.covers == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
+    k({ id: 'covers', label: 'Pax (guests)', value: b.covers, pv: p?.covers, fmt: 'int', status: b.covers == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
     k({ id: 'avg', label: 'Average check', value: b.avgCheck, pv: p?.avgCheck, fmt: 'rpK', status: 'available', source: SOURCES.trx, better: 'up', note: 'Net revenue ÷ transactions' }),
     k({ id: 'spg', label: 'Spend per guest', value: b.spendPerGuest, pv: p?.spendPerGuest, fmt: 'rpK', status: b.spendPerGuest == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
     k({ id: 'group', label: 'Group bills share', value: b.groupShare, pv: p?.groupShare, fmt: 'pct', status: 'available', source: SOURCES.trx, better: 'up', note: 'Bills above Rp 3 juta (incl. tax & service), share of all bill value' }, 'pts'),
@@ -97,7 +97,7 @@ export function verifiedFacts(m: string): string[] {
   if (pm) {
     const p = base(pm);
     out.push(`Net revenue ${b.net >= p.net ? 'rose' : 'fell'} ${f(Math.abs((b.net / p.net - 1) * 100))}% against the prior month, to Rp ${f(b.net / 1e6)}M (Rp ${f(b.dailyNet / 1e6)}M a day).`);
-    if (b.covers != null && p.covers != null) out.push(`Covers ${b.covers >= p.covers ? 'rose' : 'fell'} ${f(Math.abs((b.covers / p.covers - 1) * 100))}%, while spend per guest ${b.spendPerGuest! >= p.spendPerGuest! ? 'rose' : 'fell'} ${f(Math.abs((b.spendPerGuest! / p.spendPerGuest! - 1) * 100))}%.`);
+    if (b.covers != null && p.covers != null) out.push(`Pax ${b.covers >= p.covers ? 'rose' : 'fell'} ${f(Math.abs((b.covers / p.covers - 1) * 100))}%, while spend per guest ${b.spendPerGuest! >= p.spendPerGuest! ? 'rose' : 'fell'} ${f(Math.abs((b.spendPerGuest! / p.spendPerGuest! - 1) * 100))}%.`);
   } else out.push(`Opening month: Rp ${f(b.net / 1e6)}M net revenue, Rp ${f(b.dailyNet / 1e6)}M a day.`);
   const g = groupBills(m);
   out.push(`${g.count} group bills (above Rp 3 juta) made up ${f(g.share)}% of sales by bill value.`);

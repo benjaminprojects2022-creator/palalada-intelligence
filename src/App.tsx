@@ -112,7 +112,7 @@ export function App() {
         <main className="content" id="content">{page}</main>
 
         <footer className="foot">
-          <span>Palalada Intelligence · prototype v0.2 · data 1 Aug – 30 Nov 2026 from iSeller POS and outlet reports</span>
+          <span />
           <span className="foot__status"><StatusBadge status="available" /><StatusBadge status="partial" /><StatusBadge status="na" /></span>
         </footer>
       </div>

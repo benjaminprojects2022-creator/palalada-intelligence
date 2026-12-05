@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { daily, hourly, items, months, prevMonth } from '../lib/data';
+import { daily, hourly, items, months, prevMonth, MONTHS } from '../lib/data';
 import { paymentMix, groupBills } from '../lib/metrics';
+import { paymentsByBank } from '../lib/extra';
 import { Panel, Segmented } from '../components/ui';
 import { BarChart, HBars } from '../components/charts';
-import { MONTH_NAMES, dayLabel, int, m1, pct, rpM, rpK } from '../lib/format';
+import { MONTH_NAMES, MONTH_SHORT, dayLabel, int, m1, pct, rpM, rpK } from '../lib/format';
 
 const ADDON = /^(sambal|extra|add |oat milk|nasi putih|take away|kerupuk)/i;
 type Cat = 'Food' | 'Beverage' | 'Coffee';
@@ -24,6 +25,9 @@ export function Sales({ month }: { month: string }) {
   const top = [...list].sort((a, b) => b.units - a.units).slice(0, 10);
   const slow = [...list].filter((r) => r.units > 0).sort((a, b) => a.units - b.units).slice(0, 8);
   const pay = paymentMix(month);
+  const banks = paymentsByBank(month);
+  const bankTotal = banks.reduce((a, b) => a + b.value, 0);
+  const BANKS = ['BNI', 'BCA', 'Mandiri', 'BRI', 'Cash', 'QRIS', 'Voucher'];
   const hl = (h: number) => (h === 12 ? '12PM' : h > 12 ? `${h - 12}PM` : `${h}AM`);
 
   return (
@@ -55,6 +59,23 @@ export function Sales({ month }: { month: string }) {
           <p className="note">Some group transfers are recorded in the POS as card payments, so card is slightly overstated.</p>
         </Panel>
       </div>
+
+      <Panel title="Payments by bank and method" sub={`What guests paid in ${MONTH_NAMES[month]}, including tax & service, by the payment type recorded in the POS.`}>
+        <div className="grid-2">
+          <HBars color="var(--clay)" rows={banks.map((p) => ({ label: p.label, value: p.value, display: rpM(p.value), sub: `${pct((p.value / bankTotal) * 100)} · ${int(p.bills)} bills` }))} />
+          <div className="table-wrap">
+            <table className="table">
+              <thead><tr><th>Bank / method</th>{MONTHS.map((m) => <th key={m} className="num">{MONTH_SHORT[m]}</th>)}</tr></thead>
+              <tbody>
+                {BANKS.map((bk) => (
+                  <tr key={bk}><td>{bk}</td>{MONTHS.map((m) => { const v = paymentsByBank(m).filter((x) => x.bank === bk).reduce((a, x) => a + x.value, 0); return <td key={m} className={`num ${m === month ? 'is-cur' : ''}`}>{v ? rpM(v) : '–'}</td>; })}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className="note">Card and transfer for the same bank are shown separately on the left and added together in the table. Some group bills paid by bank transfer were recorded in the POS as card. The 29 November group dinner was invoiced outside the POS and is not in this breakdown.</p>
+      </Panel>
 
       <Panel
         title="Best sellers"
