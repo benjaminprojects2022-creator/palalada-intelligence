@@ -38,7 +38,7 @@ export function Sales({ month }: { month: string }) {
         <div className="stat glass"><span>Best day</span><b>{rpM(best.net_sales)}</b><small>{dayLabel(best.date)}</small></div>
         <div className="stat glass"><span>Quietest day</span><b>{rpM(worst.net_sales)}</b><small>{dayLabel(worst.date)}</small></div>
         <div className="stat glass"><span>Weekend share</span><b>{pct(weekendShare)}</b><small>{weekend.length} Saturdays and Sundays</small></div>
-        <div className="stat glass"><span>Group bills</span><b>{int(g.count)}</b><small>{pct(g.share)} of collected sales</small></div>
+        <div className="stat glass"><span>Group bills</span><b>{int(g.count)}</b><small>{pct(g.share)} of sales by bill value</small></div>
       </div>
 
       <div className="grid-2">

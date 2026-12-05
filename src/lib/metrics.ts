@@ -77,14 +77,13 @@ export function executiveKpis(m: string): Kpi[] {
     ...o, prev: o.pv ?? null, change: o.status === 'na' ? null : change(o.value, o.pv, unit), changeUnit: unit,
   });
   return [
-    k({ id: 'net', label: 'Net revenue', value: b.net, pv: p?.net, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'After discounts, before PB1 tax and service' }),
+    k({ id: 'net', label: 'Net revenue', value: b.net, pv: p?.net, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Penjualan Bersih: after discounts' }),
     k({ id: 'gross', label: 'Gross revenue', value: b.gross, pv: p?.gross, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Before discounts' }),
-    k({ id: 'collected', label: 'Total collected', value: b.collected, pv: p?.collected, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Incl. PB1 10% and service 5%' }),
     k({ id: 'bills', label: 'Transactions', value: b.bills, pv: p?.bills, fmt: 'int', status: 'available', source: SOURCES.trx, better: 'up', note: 'Paid bills; Rp 0 and refunded bills excluded' }),
     k({ id: 'covers', label: 'Covers', value: b.covers, pv: p?.covers, fmt: 'int', status: b.covers == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
     k({ id: 'avg', label: 'Average check', value: b.avgCheck, pv: p?.avgCheck, fmt: 'rpK', status: 'available', source: SOURCES.trx, better: 'up', note: 'Net revenue ÷ transactions' }),
     k({ id: 'spg', label: 'Spend per guest', value: b.spendPerGuest, pv: p?.spendPerGuest, fmt: 'rpK', status: b.spendPerGuest == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
-    k({ id: 'group', label: 'Group bills share', value: b.groupShare, pv: p?.groupShare, fmt: 'pct', status: 'available', source: SOURCES.trx, better: 'up', note: 'Bills above Rp 3 juta, share of collected' }, 'pts'),
+    k({ id: 'group', label: 'Group bills share', value: b.groupShare, pv: p?.groupShare, fmt: 'pct', status: 'available', source: SOURCES.trx, better: 'up', note: 'Bills above Rp 3 juta (incl. tax & service), share of all bill value' }, 'pts'),
     k({ id: 'recipe', label: 'F&B cost (recipe)', value: b.recipePct, pv: p?.recipePct, fmt: 'pct', status: 'partial', source: SOURCES.hpp, better: 'down', note: `Theoretical cost; covers ${Math.round(b.recipeCoverage)}% of F&B sales` }, 'pts'),
     k({ id: 'purch', label: 'Purchasing / net revenue', value: b.purchasingPct, pv: p?.purchasingPct, fmt: 'pct', status: b.purchasingPct == null ? 'na' : 'available', source: SOURCES.purch, better: 'down', note: b.purchasingPct == null ? 'No purchasing report for this month' : 'Supplier invoices + petty cash' }, 'pts'),
   ];
@@ -101,7 +100,7 @@ export function verifiedFacts(m: string): string[] {
     if (b.covers != null && p.covers != null) out.push(`Covers ${b.covers >= p.covers ? 'rose' : 'fell'} ${f(Math.abs((b.covers / p.covers - 1) * 100))}%, while spend per guest ${b.spendPerGuest! >= p.spendPerGuest! ? 'rose' : 'fell'} ${f(Math.abs((b.spendPerGuest! / p.spendPerGuest! - 1) * 100))}%.`);
   } else out.push(`Opening month: Rp ${f(b.net / 1e6)}M net revenue, Rp ${f(b.dailyNet / 1e6)}M a day.`);
   const g = groupBills(m);
-  out.push(`${g.count} group bills (above Rp 3 juta) made up ${f(g.share)}% of collected sales.`);
+  out.push(`${g.count} group bills (above Rp 3 juta) made up ${f(g.share)}% of sales by bill value.`);
   const days = daily.filter((d) => d.month === m);
   const best = days.reduce((a, d) => (d.net_sales > a.net_sales ? d : a));
   out.push(`Best day: ${best.date.slice(8)} ${m === '2026-08' ? 'Aug' : m === '2026-09' ? 'Sep' : m === '2026-10' ? 'Oct' : 'Nov'}, Rp ${f(best.net_sales / 1e6)}M.`);

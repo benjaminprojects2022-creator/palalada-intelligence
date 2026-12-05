@@ -15,9 +15,9 @@ Management and shareholder reporting for Palalada Bali (Sira Village, Grand Outl
 
 ## Data in `src/data/`
 
-Cleaned from the iSeller POS exports and outlet reports, 1 Aug – 30 Nov 2026: monthly totals, daily sales, paid bills (no customer names), product sales, hourly sales, payment mix, recipe cost (HPP), PB1 tax, purchasing totals, stock-in, waste and control notes.
+Cleaned from the iSeller POS exports and outlet reports, 1 Aug – 30 Nov 2026: monthly totals, daily sales, paid bills (no customer names), product sales, hourly sales, payment mix, recipe cost (HPP), purchasing totals, stock-in, waste and control notes.
 
-Labour, utilities, rent and profit are reported by Finance and are deliberately not part of this app.
+PB1 tax, service charge, labour, utilities, rent and profit are handled by Finance and are deliberately not part of this app.
 
 ## Build
 
@@ -38,7 +38,7 @@ The build uses esbuild (`scripts/build.mjs`): one JS bundle, one CSS file, and t
 
 ## Calculation rules
 
-- Net revenue = iSeller Penjualan Bersih (after discounts, before PB1 10% and service 5%).
+- Net revenue = iSeller Penjualan Bersih (after discounts).
 - Transactions = paid bills; Rp 0 and refunded bills excluded. Average check = net revenue ÷ transactions.
 - Group bill = any single bill above Rp 3 juta incl. tax and service.
 - F&B cost (recipe) = HPP × portions ÷ sales of items that have an HPP (theoretical cost, marked Partial).

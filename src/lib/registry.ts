@@ -8,7 +8,7 @@ export type ModuleDef = {
 
 export const MODULES: ModuleDef[] = [
   { id: 'executive', label: 'Executive Overview', group: 'Overview', icon: 'home', phase: 3, built: true, status: 'partial', summary: 'Headline revenue, guests, cost ratios and commentary for the selected month.', feeds: ['POS sales', 'Transactions', 'Covers', 'HPP', 'Purchasing'] },
-  { id: 'financial', label: 'Financial Performance', group: 'Performance', icon: 'wallet', phase: 3, built: true, status: 'partial', summary: 'Revenue build-up from gross to collected, and purchasing against revenue.', feeds: ['POS sales', 'PB1 tax', 'Purchasing'] },
+  { id: 'financial', label: 'Financial Performance', group: 'Performance', icon: 'wallet', phase: 3, built: true, status: 'partial', summary: 'Gross and net revenue, discounts, and purchasing against revenue.', feeds: ['POS sales', 'Purchasing'] },
   { id: 'sales', label: 'Sales & Revenue', group: 'Performance', icon: 'chart', phase: 3, built: true, status: 'available', summary: 'Daily and hourly sales, payment mix, best and slow sellers.', feeds: ['POS sales', 'Sales by hour', 'Product sales', 'Payments'] },
   { id: 'menu', label: 'Menu Engineering', group: 'Performance', icon: 'menu', phase: 3, built: false, status: 'available', summary: 'Stars, Plowhorses, Puzzles and Dogs for items with a recipe cost.', feeds: ['Product sales', 'HPP'] },
   { id: 'fnb-cost', label: 'Food & Beverage Cost', group: 'Performance', icon: 'scale', phase: 3, built: false, status: 'partial', summary: 'Recipe cost vs purchasing; actual COGS once stock counts carry values.', feeds: ['HPP', 'Purchasing', 'Stock-in', 'Stock counts'] },
@@ -23,7 +23,7 @@ export const MODULES: ModuleDef[] = [
   { id: 'annual', label: 'Annual Performance', group: 'Reporting', icon: 'calendar', phase: 6, built: false, status: 'partial', summary: 'Year view from August 2026, monthly trends and achievements.', feeds: ['All modules'] },
   { id: 'import', label: 'Data Import Center', group: 'Data & settings', icon: 'upload', phase: 4, built: false, status: 'pending', summary: 'Upload, preview, map, validate and confirm each month’s files.', feeds: ['Excel / CSV uploads'] },
   { id: 'completeness', label: 'Data Completeness', group: 'Data & settings', icon: 'check', phase: 4, built: true, status: 'available', summary: 'Which datasets and KPIs are available, partial or missing.', feeds: ['Import log', 'Rules below'] },
-  { id: 'settings', label: 'System Settings', group: 'Data & settings', icon: 'settings', phase: 4, built: false, status: 'pending', summary: 'Users and roles, tax and service rates, group-bill threshold, cost targets.', feeds: ['Admin'] },
+  { id: 'settings', label: 'System Settings', group: 'Data & settings', icon: 'settings', phase: 4, built: false, status: 'pending', summary: 'Users and roles, group-bill threshold and cost targets.', feeds: ['Admin'] },
 ];
 
 export const STATUS_LABEL: Record<Status, string> = {
@@ -39,7 +39,7 @@ export const DATASETS: DatasetRow[] = [
   { name: 'Transactions and payments', source: 'iSeller', byMonth: all('available') },
   { name: 'Product sales', source: 'iSeller', byMonth: all('available') },
   { name: 'Covers (pax)', source: 'Table report / monthly reports', byMonth: all('available') },
-  { name: 'Discount codes, PB1 tax', source: 'iSeller', byMonth: all('available') },
+  { name: 'Discount codes', source: 'iSeller', byMonth: all('available') },
   { name: 'Recipe cost (HPP)', source: 'Resep & HPP 2026', byMonth: all('partial'), note: 'Bottled drinks, beer, wine and set menus have no HPP' },
   { name: 'Supplier invoices', source: 'Kredit Supplier sheet', byMonth: all('available') },
   { name: 'Petty cash', source: 'Outlet report', byMonth: { '2026-08': 'na', '2026-09': 'partial', '2026-10': 'partial', '2026-11': 'available' }, note: 'Line detail for November; totals for Sept–Oct' },
@@ -53,7 +53,7 @@ export const DATASETS: DatasetRow[] = [
 
 export type KpiRule = { kpi: string; status: Status; needs: string };
 export const KPI_RULES: KpiRule[] = [
-  { kpi: 'Gross, net and collected revenue', status: 'available', needs: 'POS sales' },
+  { kpi: 'Gross and net revenue, discounts', status: 'available', needs: 'POS sales' },
   { kpi: 'Transactions, average check', status: 'available', needs: 'Transactions' },
   { kpi: 'Covers, spend per guest', status: 'available', needs: 'Covers' },
   { kpi: 'Food, beverage, coffee revenue', status: 'available', needs: 'Product sales' },
@@ -70,7 +70,7 @@ export const KPI_RULES: KpiRule[] = [
   { kpi: 'Budget vs actual', status: 'pending', needs: 'Budgets' },
   { kpi: 'Guest satisfaction', status: 'pending', needs: 'Feedback entries' },
   { kpi: 'Marketing ROI', status: 'pending', needs: 'Campaign spend' },
-  { kpi: 'Labour, utilities, rent and profit', status: 'not_applicable', needs: 'Reported by Finance' },
+  { kpi: 'PB1, service charge, labour, utilities, rent and profit', status: 'not_applicable', needs: 'Handled by Finance' },
   { kpi: 'Year on year', status: 'not_applicable', needs: 'First year of trading' },
 ];
 
