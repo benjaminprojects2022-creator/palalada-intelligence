@@ -12,6 +12,7 @@ export function targetGap(gross: number) {
   return `${rpM(TARGET.min - gross)} short of the Rp 250jt minimum`;
 }
 export const TARGET_LINES = [
-  { value: TARGET.goal, label: 'Target Rp 300jt', tone: 'goal' as const },
-  { value: TARGET.min, label: 'Minimum Rp 250jt', tone: 'min' as const },
+  { value: 500_000_000, tone: 'high' as const },
+  { value: TARGET.goal, tone: 'goal' as const },
+  { value: TARGET.min, tone: 'min' as const },
 ];

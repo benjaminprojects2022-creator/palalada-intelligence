@@ -62,6 +62,7 @@ export function Summary() {
             tip: [<b key="a">{MONTH_NAMES[m.month]}</b>, `Gross sales ${rpM(m.gross_sales)}`, targetGap(m.gross_sales)],
           }))}
         />
+        <ul className="legend legend--inline"><li><i className="line" style={{ borderColor: 'var(--good)' }} />Rp 500 juta</li><li><i className="line" style={{ borderColor: '#D4A017' }} />Rp 300 juta (target)</li><li><i className="line" style={{ borderColor: 'var(--bad)' }} />Rp 250 juta (minimum)</li></ul>
         <p className="note">{months.filter((m) => m.gross_sales >= TARGET.goal).length} of {months.length} months reached Rp 300 juta; {months.filter((m) => m.gross_sales < TARGET.min).length} were below the Rp 250 juta minimum. Faded bars are below the minimum.</p>
       </Panel>
 

@@ -258,3 +258,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .chart .ref-lab--goal { fill: var(--good); font-weight: 700; } .chart .ref-lab--min { fill: var(--bad); font-weight: 700; }
 .tgt { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
 .tgt--goal { background: rgba(46, 125, 80, 0.14); color: var(--good); } .tgt--min { background: rgba(184, 146, 79, 0.18); color: #7a5f2c; } .tgt--below { background: rgba(170, 60, 50, 0.12); color: var(--bad); }
+
+.chart .ref--high { stroke: var(--good); stroke-opacity: 0.9; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.chart .ref--goal { stroke: #D4A017; stroke-opacity: 1; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.chart .ref--min { stroke: var(--bad); stroke-opacity: 0.9; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.legend i.line { height: 0; border-top: 2px dashed; border-radius: 0; width: 18px; background: none !important; }
+.chart text.val { paint-order: stroke; stroke: #FBF5EC; stroke-width: 4px; stroke-linejoin: round; }

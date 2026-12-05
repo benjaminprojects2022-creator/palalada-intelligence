@@ -32,7 +32,7 @@ export type BarDatum = { key: string; label: string; values: number[]; highlight
 /** Vertical bars; values[] stack bottom-up using `colors`. */
 export function BarChart({ data, colors, height = 240, yFormat, refLine, refLabel, refLines = [], showValues, labelEvery = 1 }: {
   data: BarDatum[]; colors: string[]; height?: number; yFormat: (v: number) => string;
-  refLine?: number; refLabel?: string; refLines?: { value: number; label: string; tone?: 'goal' | 'min' }[]; showValues?: (d: BarDatum) => string | null; labelEvery?: number;
+  refLine?: number; refLabel?: string; refLines?: { value: number; label?: string; tone?: 'high' | 'goal' | 'min' }[]; showValues?: (d: BarDatum) => string | null; labelEvery?: number;
 }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const [tip, setTip] = useState<Tip>(null);
@@ -48,6 +48,12 @@ export function BarChart({ data, colors, height = 240, yFormat, refLine, refLabe
           <g key={t}>
             <line x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} className="grid" />
             <text x={m.l - 6} y={y(t) + 4} textAnchor="end" className="axis">{yFormat(t)}</text>
+          </g>
+        ))}
+        {refLines.map((r) => (
+          <g key={r.value}>
+            <line x1={m.l} x2={w - m.r} y1={y(r.value)} y2={y(r.value)} className={`ref ref--${r.tone ?? 'goal'}`} />
+            {r.label && <text x={w - m.r} y={y(r.value) - 5} textAnchor="end" className={`val ref-lab--${r.tone ?? 'goal'}`}>{r.label}</text>}
           </g>
         ))}
         {data.map((d, i) => {
@@ -68,12 +74,6 @@ export function BarChart({ data, colors, height = 240, yFormat, refLine, refLabe
             </g>
           );
         })}
-        {refLines.map((r) => (
-          <g key={r.label}>
-            <line x1={m.l} x2={w - m.r} y1={y(r.value)} y2={y(r.value)} className={`ref ref--${r.tone ?? 'goal'}`} />
-            <text x={w - m.r} y={y(r.value) - 5} textAnchor="end" className={`val ref-lab--${r.tone ?? 'goal'}`}>{r.label}</text>
-          </g>
-        ))}
         {refLine != null && (
           <g>
             <line x1={m.l} x2={w - m.r} y1={y(refLine)} y2={y(refLine)} className="ref" />
