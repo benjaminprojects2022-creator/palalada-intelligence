@@ -9,7 +9,8 @@ import stockCountsRaw from '../data/stock_counts.json';
 
 export type Supplier = { supplier: string; category: string; month: string; amount: number; invoices: number };
 export const suppliers = suppliersRaw as Supplier[];
-export const petty = pettyRaw as { month: string; categories: { category: string; amount: number; buys: number }[]; paid_from_own_pocket: number; totals: { month: string; amount: number }[] };
+export type PettyMonth = { month: string; total: number | null; detail_total: number; buys: number; categories: { category: string; amount: number; buys: number }[]; marketing: { what: string; amount: number }[] };
+export const petty = pettyRaw as PettyMonth[];
 export const consignment = consignmentRaw as { month: string; vendor: string; item: string; units: number; sales: number }[];
 export const reservations = reservationsRaw as { month: string; kind: 'group' | 'table'; pax: number; vip: boolean }[];
 export const discountCodes = codesRaw as { month: string; code: string; bills: number; discount: number; net: number }[];

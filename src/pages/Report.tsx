@@ -4,9 +4,9 @@ import { Panel, StatusBadge } from '../components/ui';
 import { Icon } from '../components/Icon';
 import type { Status } from '../lib/metrics';
 import { monthBase, categorySales, verifiedFacts } from '../lib/metrics';
-import { items, prevMonth } from '../lib/data';
+import { items, prevMonth, TARGET } from '../lib/data';
 import { menuEng, recipeByCat, reviews, suppliers, petty, groupBillsOf, setMenus, reservations, controlOf, stockInFnb } from '../lib/extra';
-import { MONTH_NAMES, int, pct, rpK, rpM, signed } from '../lib/format';
+import { MONTH_NAMES, dec, int, pct, rpK, rpM, signed } from '../lib/format';
 
 type Sec = { title: string; status: Status; body: ReactNode };
 const sum = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((a, x) => a + f(x), 0);
@@ -38,14 +38,14 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
       <p>Recipe cost {rc[3].pct != null ? pct(rc[3].pct) : 'N/A'} of the sales it covers ({pct(rc[3].coverage ?? 0)} of F&B sales): food {rc[0].pct != null ? pct(rc[0].pct) : 'N/A'}, beverage {rc[1].pct != null ? pct(rc[1].pct) : 'N/A'}, coffee {rc[2].pct != null ? pct(rc[2].pct) : 'N/A'}.</p>
       <p>F&B stock received in the POS: {rpM(si.total)}, {pct(si.pct)} of net revenue. Actual cost needs priced stock counts and is not available yet.</p></> },
     purch: { title: 'Purchasing and inventory', status: b.purchasing != null ? 'available' : 'na', body: b.purchasing != null ? <>
-      <p>Purchasing {rpM(b.purchasing)}, {pct(b.purchasingPct!)} of net revenue{vs(b.purchasing, p?.purchasing)}. Supplier invoices {rpM(sum(sup, (s) => s.amount))} from {sup.length} suppliers{petty.totals.find((t) => t.month === month) ? `; petty cash ${rpM(petty.totals.find((t) => t.month === month)!.amount)}` : ''}.</p>
+      <p>Purchasing {rpM(b.purchasing)}, {pct(b.purchasingPct!)} of net revenue{vs(b.purchasing, p?.purchasing)}. Supplier invoices {rpM(sum(sup, (s) => s.amount))} from {sup.length} suppliers{petty.find((t) => t.month === month)?.total ? `; petty cash ${rpM(petty.find((t) => t.month === month)!.total!)}` : ''}.</p>
       <p>Largest suppliers: {sup.slice(0, 4).map((s) => `${s.supplier} ${rpM(s.amount)}`).join(', ')}.</p></> : <p>No purchasing report for this month.</p> },
     ops: { title: 'Operations', status: 'available', body: <>
-      <p>Kitchen waste {c.kitchen_waste_kg ?? 'N/A'} kg, bar waste {c.bar_waste_kg ?? 'N/A'} kg.</p>
+      <p>Kitchen waste {c.kitchen_waste_kg != null ? dec(c.kitchen_waste_kg, 2) : 'N/A'} kg, bar waste {c.bar_waste_kg != null ? dec(c.bar_waste_kg, 2) : 'N/A'} kg.</p>
       {c.notes.length > 0 && <ul className="notes">{c.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}</> },
-    mkt: { title: 'Groups and marketing', status: 'partial', body: <>
+    mkt: { title: 'Groups and marketing', status: 'available', body: <>
       <p>{g.count} group bills worth {rpM(g.value)}, {pct(g.share)} of sales by bill value. {int(sum(sets, (s) => s.units))} set menus sold.{res.length ? ` ${res.length} reservations for ${int(sum(res, (r) => r.pax))} guests.` : ''}</p>
-      <p>Campaign activity and marketing spend need manager input.</p></> },
+      <p>No paid campaigns. {petty.find((x) => x.month === month)?.marketing.length ? `Petty cash shows ${rpK(sum(petty.find((x) => x.month === month)!.marketing, (x) => x.amount))} of marketing items: ${petty.find((x) => x.month === month)!.marketing.map((x) => x.what).join(', ')}.` : 'No marketing spend recorded in petty cash.'}</p></> },
     guest: (() => { const rs = reviews.filter((r) => r.month === month); return { title: 'Guest experience', status: (rs.length ? 'partial' : 'pending') as Status, body: rs.length
       ? <p>{rs.length} Google reviews this month, averaging {(rs.reduce((a, r) => a + r.rating, 0) / rs.length).toFixed(1).replace('.', ',')} out of 5. Most mentioned: {[...new Set(rs.flatMap((r) => r.praise))].slice(0, 4).join(', ').toLowerCase()}.{rs.some((r) => r.watch.length) ? ` To watch: ${rs.flatMap((r) => r.watch).join(', ').toLowerCase()}.` : ''}</p>
       : <p>No reviews entered for this month yet.</p> }; })(),
@@ -53,6 +53,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
   };
   if (kind === 'monthly') return [S.exec, S.sales, S.menu, S.cost, S.purch, S.ops, S.mkt, S.guest, S.fin];
   const risks: string[] = [];
+  if (b.gross < TARGET.min) risks.push(`Gross sales of ${rpM(b.gross)} were below the Rp 250jt monthly minimum.`);
   if (b.purchasingPct != null && p?.purchasingPct != null && b.purchasingPct > p.purchasingPct) risks.push(`Purchasing rose to ${pct(b.purchasingPct)} of net revenue from ${pct(p.purchasingPct)}.`);
   if (p && b.net < p.net) risks.push(`Net revenue fell ${pct(Math.abs((b.net / p.net - 1) * 100))} against ${MONTH_NAMES[pm!]}.`);
   if (g.share > 25) risks.push(`${pct(g.share)} of sales came from group bills, so a few large bookings move the month.`);

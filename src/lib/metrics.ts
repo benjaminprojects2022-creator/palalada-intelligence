@@ -1,6 +1,6 @@
 // KPI engine. Each KPI is calculated only when its inputs exist; otherwise it carries a status
 // and the reason, and its value stays null (never zero).
-import { months, bills, items, itemCosts, purchasing, payments, daily, prevMonth, GROUP_BILL, SOURCES, CATEGORIES } from './data';
+import { months, bills, items, itemCosts, purchasing, payments, daily, prevMonth, GROUP_BILL, SOURCES, CATEGORIES, TARGET } from './data';
 
 export type Status = 'available' | 'partial' | 'na' | 'pending' | 'not_applicable';
 export type Fmt = 'rpM' | 'rpK' | 'int' | 'pct' | 'dec';
@@ -78,7 +78,7 @@ export function executiveKpis(m: string): Kpi[] {
   });
   return [
     k({ id: 'net', label: 'Net revenue', value: b.net, pv: p?.net, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Penjualan Bersih: after discounts' }),
-    k({ id: 'gross', label: 'Gross revenue', value: b.gross, pv: p?.gross, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: 'Before discounts' }),
+    k({ id: 'gross', label: 'Gross revenue', value: b.gross, pv: p?.gross, fmt: 'rpM', status: 'available', source: SOURCES.pos, better: 'up', note: b.gross >= TARGET.goal ? 'Before discounts · Rp 300jt target reached' : b.gross >= TARGET.min ? `Before discounts · Rp ${Math.round((TARGET.goal - b.gross) / 1e6)}jt short of the Rp 300jt target` : `Before discounts · Rp ${Math.round((TARGET.min - b.gross) / 1e6)}jt below the Rp 250jt minimum` }),
     k({ id: 'bills', label: 'Transactions', value: b.bills, pv: p?.bills, fmt: 'int', status: 'available', source: SOURCES.trx, better: 'up', note: 'Paid bills; Rp 0 and refunded bills excluded' }),
     k({ id: 'covers', label: 'Covers', value: b.covers, pv: p?.covers, fmt: 'int', status: b.covers == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
     k({ id: 'avg', label: 'Average check', value: b.avgCheck, pv: p?.avgCheck, fmt: 'rpK', status: 'available', source: SOURCES.trx, better: 'up', note: 'Net revenue ÷ transactions' }),
@@ -99,6 +99,9 @@ export function verifiedFacts(m: string): string[] {
     out.push(`Net revenue ${b.net >= p.net ? 'rose' : 'fell'} ${f(Math.abs((b.net / p.net - 1) * 100))}% against the prior month, to Rp ${f(b.net / 1e6)}M (Rp ${f(b.dailyNet / 1e6)}M a day).`);
     if (b.covers != null && p.covers != null) out.push(`Covers ${b.covers >= p.covers ? 'rose' : 'fell'} ${f(Math.abs((b.covers / p.covers - 1) * 100))}%, while spend per guest ${b.spendPerGuest! >= p.spendPerGuest! ? 'rose' : 'fell'} ${f(Math.abs((b.spendPerGuest! / p.spendPerGuest! - 1) * 100))}%.`);
   } else out.push(`Opening month: Rp ${f(b.net / 1e6)}M net revenue, Rp ${f(b.dailyNet / 1e6)}M a day.`);
+  out.push(b.gross >= TARGET.goal ? `Gross sales of Rp ${f(b.gross / 1e6)}M reached the Rp 300jt monthly target.`
+    : b.gross >= TARGET.min ? `Gross sales of Rp ${f(b.gross / 1e6)}M were above the Rp 250jt minimum but Rp ${f((TARGET.goal - b.gross) / 1e6)}M short of the Rp 300jt target.`
+    : `Gross sales of Rp ${f(b.gross / 1e6)}M were Rp ${f((TARGET.min - b.gross) / 1e6)}M below the Rp 250jt minimum (target Rp 300jt).`);
   const g = groupBills(m);
   out.push(`${g.count} group bills (above Rp 3 juta) made up ${f(g.share)}% of sales by bill value.`);
   const days = daily.filter((d) => d.month === m);

@@ -12,7 +12,8 @@ export function Inventory({ month }: { month: string }) {
   const supTotal = sum(sup, (s) => s.amount);
   const pm = prevMonth(month);
   const prevSup = (n: string) => suppliers.find((s) => s.month === pm && s.supplier === n)?.amount ?? null;
-  const pcTotal = petty.totals.find((t) => t.month === month)?.amount ?? null;
+  const pc = petty.find((t) => t.month === month);
+  const pcTotal = pc?.total ?? null;
   const pur = purchasingTotal(month);
   const si = stockin.filter((s) => s.month === month).sort((a, b) => b.amount - a.amount);
   const so = stockCounts.filter((s) => s.month === month);
@@ -42,10 +43,9 @@ export function Inventory({ month }: { month: string }) {
           })} />
           {month === '2026-08' && <p className="note">August invoices include pre-opening deliveries.</p>}
         </Panel>
-        <Panel title="Petty cash by type" sub={petty.month === month ? `${int(sum(petty.categories, (c) => c.buys))} buys in ${MONTH_NAMES[month]}` : 'Line detail is available for November only'}>
-          {petty.month === month
-            ? <HBars color="var(--clay)" rows={petty.categories.map((c) => ({ label: c.category, value: c.amount, display: rpM(c.amount, 2), sub: `${c.buys} buys` }))} />
-            : <HBars color="var(--clay)" rows={petty.totals.map((t) => ({ label: MONTH_NAMES[t.month], value: t.amount, display: rpM(t.amount, 2) }))} />}
+        <Panel title="Petty cash by type" sub={pc ? `${int(pc.buys)} buys in ${MONTH_NAMES[month]}` : 'No petty-cash report for this month'}>
+          {pc ? <HBars color="var(--clay)" rows={pc.categories.map((c) => ({ label: c.category, value: c.amount, display: rpM(c.amount, 2), sub: `${c.buys} buys` }))} /> : <p className="note">Petty cash starts in September.</p>}
+          {pc && pc.total != null && Math.abs(pc.detail_total - pc.total) > 1000 && <p className="note">The line detail adds up to {rpM(pc.detail_total, 2)}; the purchasing total uses {rpM(pc.total, 2)} from the monthly report.</p>}
         </Panel>
       </div>
 

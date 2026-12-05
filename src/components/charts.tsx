@@ -30,14 +30,14 @@ function Tooltip({ tip, width }: { tip: Tip; width: number }) {
 export type BarDatum = { key: string; label: string; values: number[]; highlight?: boolean; tip: ReactNode[] };
 
 /** Vertical bars; values[] stack bottom-up using `colors`. */
-export function BarChart({ data, colors, height = 240, yFormat, refLine, refLabel, showValues, labelEvery = 1 }: {
+export function BarChart({ data, colors, height = 240, yFormat, refLine, refLabel, refLines = [], showValues, labelEvery = 1 }: {
   data: BarDatum[]; colors: string[]; height?: number; yFormat: (v: number) => string;
-  refLine?: number; refLabel?: string; showValues?: (d: BarDatum) => string | null; labelEvery?: number;
+  refLine?: number; refLabel?: string; refLines?: { value: number; label: string; tone?: 'goal' | 'min' }[]; showValues?: (d: BarDatum) => string | null; labelEvery?: number;
 }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const [tip, setTip] = useState<Tip>(null);
   const m = { t: 22, r: 8, b: 26, l: 40 };
-  const max = Math.max(...data.map((d) => d.values.reduce((a, v) => a + v, 0)), refLine ?? 0) * 1.12 || 1;
+  const max = Math.max(...data.map((d) => d.values.reduce((a, v) => a + v, 0)), refLine ?? 0, ...refLines.map((r) => r.value)) * 1.12 || 1;
   const x = scaleBand<string>().domain(data.map((d) => d.key)).range([m.l, w - m.r]).padding(data.length > 20 ? 0.2 : 0.32);
   const y = scaleLinear().domain([0, max]).nice(4).range([height - m.b, m.t]);
   const ticks = y.ticks(4);
@@ -68,6 +68,12 @@ export function BarChart({ data, colors, height = 240, yFormat, refLine, refLabe
             </g>
           );
         })}
+        {refLines.map((r) => (
+          <g key={r.label}>
+            <line x1={m.l} x2={w - m.r} y1={y(r.value)} y2={y(r.value)} className={`ref ref--${r.tone ?? 'goal'}`} />
+            <text x={w - m.r} y={y(r.value) - 5} textAnchor="end" className={`val ref-lab--${r.tone ?? 'goal'}`}>{r.label}</text>
+          </g>
+        ))}
         {refLine != null && (
           <g>
             <line x1={m.l} x2={w - m.r} y1={y(refLine)} y2={y(refLine)} className="ref" />

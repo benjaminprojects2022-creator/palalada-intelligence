@@ -1,4 +1,5 @@
-import { months } from '../lib/data';
+import { months, TARGET, targetState } from '../lib/data';
+import { TargetBadge, targetGap, TARGET_LINES } from '../components/Target';
 import { Panel } from '../components/ui';
 import { BarChart } from '../components/charts';
 import { MONTH_NAMES, MONTH_SHORT, int, pct, rpM, rpK } from '../lib/format';
@@ -49,6 +50,21 @@ export function Summary() {
         </div>
       </section>
 
+      <Panel title="Sales against target" sub="Gross sales (before discounts) each month. Minimum Rp 250 juta, target Rp 300 juta.">
+        <BarChart
+          height={260}
+          colors={['var(--clay)']}
+          yFormat={(v) => int(v / 1e6)}
+          refLines={TARGET_LINES}
+          showValues={(d) => rpM(d.values[0])}
+          data={months.map((m) => ({
+            key: m.month, label: MONTH_NAMES[m.month].replace(' 2026', ''), values: [m.gross_sales], highlight: targetState(m.gross_sales) === 'below' ? false : undefined,
+            tip: [<b key="a">{MONTH_NAMES[m.month]}</b>, `Gross sales ${rpM(m.gross_sales)}`, targetGap(m.gross_sales)],
+          }))}
+        />
+        <p className="note">{months.filter((m) => m.gross_sales >= TARGET.goal).length} of {months.length} months reached Rp 300 juta; {months.filter((m) => m.gross_sales < TARGET.min).length} were below the Rp 250 juta minimum. Faded bars are below the minimum.</p>
+      </Panel>
+
       <Panel title="Sales each month" sub="Rp million, after discounts. The tallest bar is the best month.">
         <BarChart
           height={260}
@@ -73,6 +89,7 @@ export function Summary() {
               </header>
               <div className="month-card__sales">{rpM(m.net_sales)}</div>
               <Change now={m.net_sales} before={p?.net_sales ?? null} />
+              <p className="month-card__vs"><TargetBadge gross={m.gross_sales} /> Gross {rpM(m.gross_sales)}: {targetGap(m.gross_sales)}</p>
               {p && <p className="month-card__vs">vs {MONTH_NAMES[p.month].replace(' 2026', '')}: {rpM(p.net_sales)}</p>}
               <dl>
                 <div><dt>Sales per day</dt><dd>{rpM(m.net_sales / m.days)}</dd></div>
@@ -117,6 +134,7 @@ export function Summary() {
           <li><b>Up / Down</b> compares a month with the month before it. Green means higher, red means lower.</li>
           <li><b>Spend per guest</b> is sales divided by the number of guests.</li>
           <li><b>M</b> means million (juta): Rp 213,1M is Rp 213,1 juta. <b>rb</b> means thousand (ribu).</li>
+          <li><b>Target</b> is for gross sales (before discounts): at least Rp 250 juta a month, aiming for Rp 300 juta.</li>
           <li>August was the opening month, so it was much busier than the months after it.</li>
         </ul>
       </Panel>

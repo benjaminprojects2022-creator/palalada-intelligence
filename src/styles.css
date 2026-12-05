@@ -252,3 +252,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 9px 16px; background: var(--terracotta); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .btn:hover { background: var(--terracotta-deep); }
 @media print { .btn, .no-print { display: none !important; } .page { padding: 0 !important; } .report-sec { page-break-inside: avoid; } }
+
+.chart .ref--goal { stroke: var(--good); stroke-opacity: 0.85; stroke-dasharray: 6 4; }
+.chart .ref--min { stroke: var(--bad); stroke-opacity: 0.7; stroke-dasharray: 3 4; }
+.chart .ref-lab--goal { fill: var(--good); font-weight: 700; } .chart .ref-lab--min { fill: var(--bad); font-weight: 700; }
+.tgt { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.tgt--goal { background: rgba(46, 125, 80, 0.14); color: var(--good); } .tgt--min { background: rgba(184, 146, 79, 0.18); color: #7a5f2c; } .tgt--below { background: rgba(170, 60, 50, 0.12); color: var(--bad); }

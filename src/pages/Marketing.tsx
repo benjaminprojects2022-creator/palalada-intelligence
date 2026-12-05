@@ -1,7 +1,7 @@
 import { Panel } from '../components/ui';
 import { HBars } from '../components/charts';
 import { MONTHS, prevMonth } from '../lib/data';
-import { groupBillsOf, setMenus, reservations, discountCodes, consignment } from '../lib/extra';
+import { groupBillsOf, setMenus, reservations, discountCodes, consignment, petty } from '../lib/extra';
 import { MONTH_NAMES, MONTH_SHORT, int, pct, rpM, rpK } from '../lib/format';
 
 const sum = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((a, x) => a + f(x), 0);
@@ -72,7 +72,18 @@ export function Marketing({ month }: { month: string }) {
             <tbody>{MONTHS.map((m) => { const x = groupBillsOf(m), s = setMenus(m); return <tr key={m} className={m === month ? 'is-current' : ''}><td>{MONTH_SHORT[m]}</td><td className="num">{x.count}</td><td className="num">{rpM(x.value)}</td><td className="num">{pct(x.share)}</td><td className="num">{int(sum(s, (y) => y.units))}</td></tr>; })}</tbody>
           </table>
         </div>
-        <p className="note">Campaigns, collaborations and marketing spend need manager input and will be added with the Phase 4 database.</p>
+      </Panel>
+
+      <Panel title="Marketing spend" sub="Palalada runs no paid campaigns. Small marketing items paid from petty cash are listed here.">
+        <div className="table-wrap">
+          <table className="table">
+            <thead><tr><th>Month</th><th>Items</th><th className="num">Amount</th></tr></thead>
+            <tbody>{MONTHS.map((m) => { const pm = petty.find((x) => x.month === m); return (
+              <tr key={m} className={m === month ? 'is-current' : ''}><td>{MONTH_SHORT[m]}</td>
+                <td>{!pm ? <small>No petty-cash report</small> : pm.marketing.length ? <small>{pm.marketing.map((x) => x.what).join(', ')}</small> : <small>None</small>}</td>
+                <td className="num">{pm ? rpK(sum(pm.marketing, (x) => x.amount)) : 'N/A'}</td></tr>); })}</tbody>
+          </table>
+        </div>
       </Panel>
     </div>
   );

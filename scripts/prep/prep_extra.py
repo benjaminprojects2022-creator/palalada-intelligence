@@ -50,26 +50,44 @@ for s, ls in sheets.items():
 suppliers = [{'supplier': n, 'category': CAT[n], 'month': m, 'amount': round(v[0]), 'invoices': v[1]} for n, ms in sup.items() for m, v in ms.items()]
 dump('suppliers.json', sorted(suppliers, key=lambda r: (r['month'], -r['amount'])))
 
-# ---- petty cash, November detail ----
-ws = openpyxl.load_workbook(f('*PETTY_CASH*NOVEMBER*'), data_only=True).active
+# ---- petty cash by type: Sept–Oct from the 2026 petty-cash book, November from the monthly report ----
+RULES = [('Top-up', r'top ?up'), ('Marketing & events', r'instagram|\bads\b|iklan|bazar|halloween|endorse'),
+         ('Menu trials', r'test food|trial'), ('Cashier reimbursements', r'reimburse ptc kasir|reimburse kasir'),
+         ('Canang & ceremonies', r'canang|dupa|banten'), ('Group events', r'big grp|big group|ht untuk'),
+         ('Delivery & fuel', r'bbm|parkir|ongkir|grab|gosend|maxim|pos indo|kirim|j&t'),
+         ('Beverage', r'bintang|arak|ice cube|monin|lychee can|sirup|syrup'),
+         ('Printing', r'\bprint\b|printing|placemat|kipas menu|linen menu'),
+         ('Office & first aid', r'atk|map files|obat|apotek|p3k|stationary|hvs|materai|capt(ain)? order|notes|balpoint|tinta|kertas'),
+         ('Repairs & maintenance', r'servis|service|kunci|vernis|plitur|\blas\b|perbaikan'),
+         ('Equipment & tools', r'fork|glass|jug|mangkuk|mangkok|thong|cetakan|box abu|kabel|selang|japit|tusuk|topi|grill|torch|papan tulis|holder|runner|printer|pisau'),
+         ('Cleaning', r'rinso|soda api|grease|microfiber|sampah|\blap\b|sabun'),
+         ('Packaging & plastic', r'plastik|kresek|lunch ?box|straw|cover gelas|\bcup|handglove|wrap|pipping|thermal|tisu|napkin|\bbox|sterofoam|shopping bag')]
 def pcat(k):
-    k = k.lower()
-    for c, p in [('Top-up', 'top up'), ('Cashier reimbursements', 'reimburse ptc kasir'), ('Canang & ceremonies', 'canang|dupa'),
-                 ('Delivery & fuel', 'bbm|parkir|ongkir grab|j&t|gosend'), ('Group events', 'big grp|big group|ht untuk'), ('Beverage', 'bintang|arak|ice cube'),
-                 ('Equipment & tools', 'fork|glass|jug|mangkuk|thong|cetakan|box abu|kabel|selang|japit|tusuk|topi'), ('Marketing & printing', 'printing|print|placemat|kipas menu'),
-                 ('Office & first aid', 'atk|map files|obat'), ('Cleaning', 'rinso|soda api|grease|microfiber|sampah'),
-                 ('Packaging & plastic', 'plastik|kresek|lunch box|lunchbox|straw|cover gelas|cup|handgloves|wrap|pipping|thermal')]:
-        if re.search(p, k): return c
+    for c, p in RULES:
+        if re.search(p, k.lower()): return c
     return 'Food'
-pc = collections.defaultdict(lambda: [0.0, 0]); own = 0.0
-for r in ws.iter_rows(min_row=5, values_only=True):
-    if hasattr(r[0], 'day') and isinstance(r[1], str):
-        c = pcat(r[1])
-        if c == 'Top-up': continue
-        amt = r[2] or r[3] or 0
+def tally(rows):
+    pc = collections.defaultdict(lambda: [0.0, 0])
+    for d, desc, amt in rows:
+        c = pcat(desc)
+        if c == 'Top-up' or not amt: continue
         pc[c][0] += amt; pc[c][1] += 1
-dump('petty_cash.json', {'month': '2026-11', 'categories': sorted([{'category': c, 'amount': round(v[0]), 'buys': v[1]} for c, v in pc.items()], key=lambda x: -x['amount']),
-                         'totals': [{'month': '2026-09', 'amount': 7750000}, {'month': '2026-10', 'amount': 10305071}, {'month': '2026-11', 'amount': round(sum(v[0] for v in pc.values()))}]})
+    return pc
+book = openpyxl.load_workbook(f('*PETTY_CASH_PURCHASING_PALALADA_BALI_2026*'), data_only=True)
+rows = {'2026-09': [], '2026-10': [], '2026-11': []}
+for sheet, m in (('SEP 26', '2026-09'), ('OKT 26', '2026-10')):
+    for r in book[sheet].iter_rows(min_row=6, values_only=True):
+        if hasattr(r[0], 'month') and isinstance(r[1], str) and r[0].strftime('%Y-%m') == m: rows[m].append((r[0], r[1], r[2]))
+for r in openpyxl.load_workbook(f('*PETTY_CASH*NOVEMBER*'), data_only=True).active.iter_rows(min_row=5, values_only=True):
+    if hasattr(r[0], 'day') and isinstance(r[1], str): rows['2026-11'].append((r[0], r[1], r[2] or r[3] or 0))
+official = {p['month']: p['petty_cash'] for p in json.load(open(os.path.join(O, 'purchasing.json')))}
+out = []
+for m, rs in rows.items():
+    pc = tally(rs)
+    out.append({'month': m, 'total': official.get(m), 'detail_total': round(sum(v[0] for v in pc.values())), 'buys': sum(v[1] for v in pc.values()),
+                'categories': sorted([{'category': c, 'amount': round(v[0]), 'buys': v[1]} for c, v in pc.items()], key=lambda x: -x['amount']),
+                'marketing': [{'what': re.split(r' - | / ', re.sub(r'\s+', ' ', d).strip())[-1], 'amount': a} for _, d, a in rs if pcat(d) == 'Marketing & events' and a]})
+dump('petty_cash.json', out)
 
 # ---- consignment and own retail by month ----
 cons = []

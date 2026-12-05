@@ -2,6 +2,7 @@ import { months, purchasing, prevMonth, MONTHS } from '../lib/data';
 import { KpiCard, Panel } from '../components/ui';
 import { HBars } from '../components/charts';
 import type { Kpi } from '../lib/metrics';
+import { TargetBadge, targetGap } from '../components/Target';
 import { MONTH_NAMES, MONTH_SHORT, pct, rpM } from '../lib/format';
 
 function fin(m: string) {
@@ -45,6 +46,8 @@ export function Financial({ month }: { month: string }) {
 
       <div className="kpis">{kpis.map((k) => <KpiCard key={k.id} k={k} />)}</div>
 
+      <p className="callout"><TargetBadge gross={mo.gross_sales} /> Gross sales {rpM(mo.gross_sales)}: {targetGap(mo.gross_sales)}. Monthly minimum Rp 250 juta, target Rp 300 juta.</p>
+
       <Panel title="From gross sales to net revenue" sub="Discounts given this month.">
         <HBars rows={build} />
       </Panel>
@@ -52,7 +55,7 @@ export function Financial({ month }: { month: string }) {
       <Panel title="Month by month" sub="Revenue and purchasing for each month since opening.">
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Month</th><th>Gross sales</th><th>Net revenue</th><th>Purchasing</th><th>% of net</th></tr></thead>
+            <thead><tr><th>Month</th><th>Gross sales</th><th>Target</th><th>Net revenue</th><th>Purchasing</th><th>% of net</th></tr></thead>
             <tbody>
               {MONTHS.map((m) => {
                 const r = fin(m);
@@ -60,6 +63,7 @@ export function Financial({ month }: { month: string }) {
                   <tr key={m} className={m === month ? 'is-current' : ''}>
                     <td>{MONTH_SHORT[m]}</td>
                     <td>{rpM(r.mo.gross_sales)}</td>
+                    <td><TargetBadge gross={r.mo.gross_sales} /></td>
                     <td>{rpM(r.mo.net_sales)}</td>
                     <td>{r.pur == null ? 'N/A' : rpM(r.pur)}</td>
                     <td>{r.purPct == null ? 'N/A' : pct(r.purPct)}</td>
