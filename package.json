@@ -1,0 +1,23 @@
+{
+  "name": "palalada-intelligence",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Palalada Restaurant Intelligence System: management and shareholder reporting for Palalada Bali.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch"
+  },
+  "dependencies": {
+    "d3-scale": "^4.0.2",
+    "d3-shape": "^3.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
