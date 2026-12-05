@@ -17,7 +17,8 @@ export function Guest() {
   const rating = avg(reviews.map((r) => r.rating))!;
   const five = reviews.filter((r) => r.rating === 5).length;
   const praise = count('praise'), watch = count('watch');
-  const items = [...new Set(reviews.flatMap((r) => r.items))];
+  const itemCount = new Map<string, number>(); reviews.forEach((r) => r.items.forEach((i) => itemCount.set(i, (itemCount.get(i) ?? 0) + 1)));
+  const items = [...itemCount].sort((a, b) => b[1] - a[1]).map(([i]) => i);
   return (
     <div className="page">
       <div className="page__intro">
@@ -42,8 +43,8 @@ export function Guest() {
             {watch.length ? <ul className="notes">{watch.map(([t, c]) => <li key={t}>{t} <small>({c})</small></li>)}</ul> : <p className="note">None so far.</p>}
           </Panel>
           <Panel title="Dishes named in reviews" sub="With their menu-engineering group for November.">
-            <ul className="notes">{items.map((i) => { const c = menuClassOf(i); return <li key={i}>{i} {c && <span className={`cls cls--${c}`}>{c}</span>}</li>; })}</ul>
-            <p className="note">Oseng Kecipir is praised by name but sells little: a candidate for staff to recommend.</p>
+            <ul className="notes">{items.map((i) => { const c = menuClassOf(i); return <li key={i}>{i} <small>({itemCount.get(i)})</small> {c && <span className={`cls cls--${c}`}>{c}</span>}</li>; })}</ul>
+            <p className="note">Oseng Kecipir is praised in two reviews but sells little: a candidate for staff to recommend. Iga Sapi Bakar and Rendang drew the one low rating (overcooked, dry): worth a recipe and consistency check.</p>
           </Panel>
         </div>
       </div>
