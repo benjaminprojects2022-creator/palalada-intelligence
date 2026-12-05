@@ -22,6 +22,7 @@ function Change({ now, before, unit = 'sales' }: { now: number; before: number |
 
 export function Summary() {
   const total = sum((m) => m.net_sales);
+  const paid = sum((m) => m.collected);
   const guests = sum((m) => m.guests ?? 0);
   const bills = sum((m) => m.bills);
   const last = months[months.length - 1];
@@ -32,14 +33,17 @@ export function Summary() {
     <div className="page">
       <div className="page__intro">
         <p className="eyebrow">Sales summary · since opening</p>
-        <h1 className="page__title">Palalada Bali has sold {rpB(total)} since opening</h1>
-        <p className="page__lead">From 1 August to 30 November 2026, after discounts. Tax and service charge are not included. Below, each month is set next to the month before it.</p>
+        <h1 className="page__title">Guests have paid {rpB(paid)} since opening</h1>
+        <p className="page__lead">From 1 August to 30 November 2026. That is what guests actually paid, including tax (PB1) and service charge. Before tax and service, and after discounts, Palalada's sales are {rpB(total)}. Below, each month is set next to the month before it.</p>
       </div>
 
       <section className="hero-total glass">
         <div className="hero-total__main">
-          <span className="hero-total__k">Total sales since opening</span>
-          <span className="hero-total__v">{rpB(total)}</span>
+          <span className="hero-total__k">Total paid by guests · incl. tax & service</span>
+          <span className="hero-total__v">{rpB(paid)}</span>
+          <span className="hero-total__s">Rp {new Intl.NumberFormat('id-ID').format(Math.round(paid))}</span>
+          <span className="hero-total__k" style={{ marginTop: 18 }}>Sales before tax & service · after discounts</span>
+          <span className="hero-total__v2">{rpB(total)}</span>
           <span className="hero-total__s">Rp {new Intl.NumberFormat('id-ID').format(Math.round(total))}</span>
         </div>
         <div className="hero-total__facts">
@@ -66,17 +70,18 @@ export function Summary() {
         <p className="note">{months.filter((m) => m.gross_sales >= TARGET.goal).length} of {months.length} months reached Rp 300 juta; {months.filter((m) => m.gross_sales < TARGET.min).length} were below the Rp 250 juta minimum. Faded bars are below the minimum.</p>
       </Panel>
 
-      <Panel title="Sales each month" sub="Rp million, after discounts. The tallest bar is the best month.">
+      <Panel title="Sales each month" sub="Rp million. Dark: sales before tax & service. Light: tax and service on top, so the full bar is what guests paid.">
         <BarChart
           height={260}
-          colors={['var(--terracotta)']}
+          colors={['var(--terracotta)', 'var(--sand)']}
           yFormat={(v) => int(v / 1e6)}
-          showValues={(d) => rpM(d.values[0])}
+          showValues={(d) => rpM(d.values[0] + d.values[1])}
           data={months.map((m) => ({
-            key: m.month, label: MONTH_NAMES[m.month].replace(' 2026', ''), values: [m.net_sales], highlight: m.month === best.month || undefined,
-            tip: [<b key="a">{MONTH_NAMES[m.month]}</b>, `Sales ${rpM(m.net_sales)}`, `${int(m.guests ?? 0)} guests · ${int(m.bills)} bills`],
+            key: m.month, label: MONTH_NAMES[m.month].replace(' 2026', ''), values: [m.net_sales, m.collected - m.net_sales],
+            tip: [<b key="a">{MONTH_NAMES[m.month]}</b>, `Paid by guests ${rpM(m.collected)}`, `Sales before tax & service ${rpM(m.net_sales)}`, `${int(m.guests ?? 0)} guests · ${int(m.bills)} bills`],
           }))}
         />
+        <ul className="legend legend--inline"><li><i style={{ background: 'var(--terracotta)' }} />Sales before tax & service</li><li><i style={{ background: 'var(--sand)' }} />Tax & service</li></ul>
       </Panel>
 
       <div className="month-cards">
@@ -88,7 +93,9 @@ export function Summary() {
                 <h3>{MONTH_NAMES[m.month].replace(' 2026', '')}</h3>
                 <span className="muted">{m.days} days{m.month === best.month ? ' · best month' : ''}</span>
               </header>
+              <div className="month-card__paid">Paid by guests <b>{rpM(m.collected)}</b></div>
               <div className="month-card__sales">{rpM(m.net_sales)}</div>
+              <div className="month-card__paid">before tax & service</div>
               <Change now={m.net_sales} before={p?.net_sales ?? null} />
               <p className="month-card__vs"><TargetBadge gross={m.gross_sales} /> Gross {rpM(m.gross_sales)}: {targetGap(m.gross_sales)}</p>
               {p && <p className="month-card__vs">vs {MONTH_NAMES[p.month].replace(' 2026', '')}: {rpM(p.net_sales)}</p>}
@@ -106,13 +113,14 @@ export function Summary() {
       <Panel title="Month against month" sub="Each row compares a month with the one before it.">
         <div className="table-wrap">
           <table className="table table--plain">
-            <thead><tr><th>Month</th><th>Sales</th><th>Change in sales</th><th>Guests</th><th>Change in guests</th><th>Spend per guest</th></tr></thead>
+            <thead><tr><th>Month</th><th>Paid by guests</th><th>Sales before tax & service</th><th>Change in sales</th><th>Guests</th><th>Change in guests</th><th>Spend per guest</th></tr></thead>
             <tbody>
               {months.map((m, i) => {
                 const p = i > 0 ? months[i - 1] : null;
                 return (
                   <tr key={m.month} className={m.month === last.month ? 'is-current' : ''}>
                     <td>{MONTH_NAMES[m.month]}</td>
+                    <td>{rpM(m.collected)}</td>
                     <td>{rpM(m.net_sales)}</td>
                     <td><Change now={m.net_sales} before={p?.net_sales ?? null} /></td>
                     <td>{m.guests == null ? 'N/A' : int(m.guests)}</td>
@@ -122,7 +130,7 @@ export function Summary() {
                 );
               })}
               <tr className="total">
-                <td>Total</td><td>{rpB(total)}</td><td /><td>{int(guests)}</td><td /><td>{rpK(total / guests)}</td>
+                <td>Total</td><td>{rpB(paid)}</td><td>{rpB(total)}</td><td /><td>{int(guests)}</td><td /><td>{rpK(total / guests)}</td>
               </tr>
             </tbody>
           </table>
@@ -131,7 +139,8 @@ export function Summary() {
 
       <Panel title="How to read this page">
         <ul className="facts">
-          <li><b>Sales</b> is what guests paid for food and drinks after discounts. Tax (PB1) and service charge are not included.</li>
+          <li><b>Paid by guests</b> is the full amount guests paid, including tax (PB1) and service charge.</li>
+          <li><b>Sales</b> (before tax & service) is what Palalada earns from food and drinks after discounts. Tax goes to the government and service charge goes to staff; both are handled by Finance.</li>
           <li><b>Up / Down</b> compares a month with the month before it. Green means higher, red means lower.</li>
           <li><b>Spend per guest</b> is sales divided by the number of guests.</li>
           <li><b>M</b> means million (juta): Rp 213,1M is Rp 213,1 juta. <b>rb</b> means thousand (ribu).</li>
