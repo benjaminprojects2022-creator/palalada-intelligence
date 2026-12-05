@@ -8,6 +8,7 @@ import { Executive } from './pages/Executive';
 import { Sales } from './pages/Sales';
 import { Completeness } from './pages/Completeness';
 import { Planned } from './pages/Planned';
+import { Financial } from './pages/Financial';
 
 const GROUPS: ModuleDef['group'][] = ['Overview', 'Performance', 'Operations', 'Reporting', 'Data & settings'];
 const NO_PERIOD = new Set(['completeness', 'import', 'settings']);
@@ -35,6 +36,7 @@ export function App() {
   let page;
   if (mod.id === 'executive') page = <Executive month={month} />;
   else if (mod.id === 'sales') page = <Sales month={month} />;
+  else if (mod.id === 'financial') page = <Financial month={month} />;
   else if (mod.id === 'completeness') page = <Completeness />;
   else page = <Planned mod={mod} />;
 
