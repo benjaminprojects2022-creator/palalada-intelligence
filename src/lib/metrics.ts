@@ -1,6 +1,6 @@
 // KPI engine. Each KPI is calculated only when its inputs exist; otherwise it carries a status
 // and the reason, and its value stays null (never zero).
-import { months, bills, items, itemCosts, labour, purchasing, payments, daily, prevMonth, GROUP_BILL, SOURCES, CATEGORIES } from './data';
+import { months, bills, items, itemCosts, purchasing, payments, daily, prevMonth, GROUP_BILL, SOURCES, CATEGORIES } from './data';
 
 export type Status = 'available' | 'partial' | 'na' | 'pending' | 'not_applicable';
 export type Fmt = 'rpM' | 'rpK' | 'int' | 'pct' | 'dec';
@@ -51,8 +51,6 @@ function base(m: string) {
   const mo = month(m);
   const cats = categorySales(m);
   const rc = recipeCost(m);
-  const lab = labour.filter((l) => l.month === m);
-  const labourCost = lab.length ? sum(lab, (l) => l.labour_cost) : null;
   const pur = purchasing.find((p) => p.month === m)?.total ?? mo.purchasing ?? null;
   const fnbCats = cats.filter((c) => ['Food', 'Group package'].includes(c.category));
   return {
@@ -63,9 +61,7 @@ function base(m: string) {
     food: sum(fnbCats, (c) => c.sales),
     beverage: sum(cats.filter((c) => ['Beverage', 'Coffee'].includes(c.category)), (c) => c.sales),
     recipePct: rc.pct, recipeCoverage: rc.coverage,
-    labourCost, labourPct: labourCost != null ? (labourCost / mo.net_sales) * 100 : null,
     purchasing: pur, purchasingPct: pur != null ? (pur / mo.net_sales) * 100 : null,
-    primePct: rc.pct != null && labourCost != null ? rc.pct + (labourCost / mo.net_sales) * 100 : null,
     groupShare: groupBills(m).share,
   };
 }
@@ -90,9 +86,7 @@ export function executiveKpis(m: string): Kpi[] {
     k({ id: 'spg', label: 'Spend per guest', value: b.spendPerGuest, pv: p?.spendPerGuest, fmt: 'rpK', status: b.spendPerGuest == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
     k({ id: 'group', label: 'Group bills share', value: b.groupShare, pv: p?.groupShare, fmt: 'pct', status: 'available', source: SOURCES.trx, better: 'up', note: 'Bills above Rp 3 juta, share of collected' }, 'pts'),
     k({ id: 'recipe', label: 'F&B cost (recipe)', value: b.recipePct, pv: p?.recipePct, fmt: 'pct', status: 'partial', source: SOURCES.hpp, better: 'down', note: `Theoretical cost; covers ${Math.round(b.recipeCoverage)}% of F&B sales` }, 'pts'),
-    k({ id: 'labour', label: 'Labour cost', value: b.labourPct, pv: p?.labourPct, fmt: 'pct', status: b.labourPct == null ? 'na' : 'partial', source: SOURCES.staff, better: 'down', note: 'Salary + meal allowance only; BPJS, overtime and Operational Leader not included' }, 'pts'),
     k({ id: 'purch', label: 'Purchasing / net revenue', value: b.purchasingPct, pv: p?.purchasingPct, fmt: 'pct', status: b.purchasingPct == null ? 'na' : 'available', source: SOURCES.purch, better: 'down', note: b.purchasingPct == null ? 'No purchasing report for this month' : 'Supplier invoices + petty cash' }, 'pts'),
-    k({ id: 'opprofit', label: 'Operating profit', value: null, fmt: 'rpM', status: 'na', source: 'Needs rent, utilities after Sept and HO costs', note: 'Not calculated: expenses incomplete' }),
   ];
 }
 

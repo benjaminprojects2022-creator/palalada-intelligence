@@ -23,7 +23,7 @@ export function Executive({ month }: { month: string }) {
       <div className="page__intro">
         <p className="eyebrow">Executive overview · {MONTH_NAMES[month]}</p>
         <h1 className="page__title">Net revenue {rpM(b.net)}, {int(b.bills)} bills, {b.covers != null ? `${int(b.covers)} covers` : 'covers not recorded'}</h1>
-        <p className="page__lead">All amounts in IDR. Revenue is after discounts and before PB1 tax and service. Figures marked Partial leave out costs that are not yet supplied; operating profit stays unavailable until rent, utilities and HO costs arrive.</p>
+        <p className="page__lead">All amounts in IDR. Revenue is after discounts and before PB1 tax and service. F&B cost is the recipe (HPP) cost, marked Partial because some items have no HPP. Labour, utilities, rent and profit are reported by Finance and are not part of this app.</p>
       </div>
 
       <div className="kpis">
@@ -77,9 +77,9 @@ export function Executive({ month }: { month: string }) {
         <Panel title="What this month's figures cover" sub="Data status for the headline numbers.">
           <ul className="statuslist">
             <li><StatusBadge status="available" /> Revenue, bills, covers, sales mix, group bills</li>
-            <li><StatusBadge status="partial" /> F&B cost uses recipe cost (HPP); labour is salary and meal allowance only</li>
+            <li><StatusBadge status="partial" /> F&B cost uses recipe cost (HPP); bottled drinks, wine and set menus have no HPP</li>
             <li><StatusBadge status={b.purchasing == null ? 'na' : 'available'} /> Purchasing {b.purchasing == null ? 'report not available' : `${rpM(b.purchasing)} (suppliers + petty cash)`}</li>
-            <li><StatusBadge status="na" /> Operating and net profit: rent, utilities after September and HO costs not supplied</li>
+            <li><StatusBadge status="not_applicable" /> Labour, utilities, rent and profit: reported by Finance</li>
           </ul>
           {pm == null && <p className="note">August is the opening month, so there is no prior-month comparison.</p>}
         </Panel>
