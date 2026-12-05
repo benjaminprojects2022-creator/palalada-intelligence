@@ -242,7 +242,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .chart .refline { stroke: var(--ink); stroke-opacity: 0.45; stroke-dasharray: 4 4; }
 .chart .quad__lab { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-soft); font-weight: 700; }
 .cls { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
-.cls--Star { background: var(--good); } .cls--Plowhorse { background: var(--gold); } .cls--Puzzle { background: var(--clay); } .cls--Dog { background: var(--cocoa); }
+.cls--Star { background: var(--good); } .cls--Plowhorse { background: var(--gold); } .cls--Puzzle { background: var(--clay); }
 .table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .notes { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
 .callout { padding: 12px 14px; border-radius: 14px; background: rgba(180, 83, 42, 0.08); border: 1px solid rgba(180, 83, 42, 0.2); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }

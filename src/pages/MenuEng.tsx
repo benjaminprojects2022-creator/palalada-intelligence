@@ -4,12 +4,11 @@ import { Quadrant } from '../components/charts';
 import { menuEng, type EngRow } from '../lib/extra';
 import { MONTH_NAMES, int, pct, rpK } from '../lib/format';
 
-const COLOR: Record<EngRow['cls'], string> = { Star: 'var(--good)', Plowhorse: 'var(--gold)', Puzzle: 'var(--clay)', Dog: 'var(--cocoa)' };
+const COLOR: Record<EngRow['cls'], string> = { Star: 'var(--good)', Plowhorse: 'var(--gold)', Puzzle: 'var(--clay)' };
 const ACTION: Record<EngRow['cls'], [string, string]> = {
   Star: ['Popular and profitable', 'Keep the recipe and portion steady; give it the best spot on the menu.'],
   Plowhorse: ['Popular, lower margin', 'Check portion and recipe cost; a small price step is usually accepted.'],
-  Puzzle: ['Profitable, sells less', 'Move it up the menu, have staff recommend it, or try it as a set-menu item.'],
-  Dog: ['Sells less, lower margin', 'Review: rework the recipe, combine it with a better seller, or take it off.'],
+  Puzzle: ['Sells less', 'Move it up the menu, have staff recommend it, or add it to a set menu. If it stays slow, review the recipe or price.'],
 };
 type Cat = 'Food' | 'Beverage' | 'Coffee';
 
@@ -22,7 +21,7 @@ export function MenuEng({ month }: { month: string }) {
     <div className="page">
       <div className="page__intro">
         <p className="eyebrow">Menu engineering · {MONTH_NAMES[month]}</p>
-        <h1 className="page__title">{byCls('Star').length} Stars, {byCls('Plowhorse').length} Plowhorses, {byCls('Puzzle').length} Puzzles and {byCls('Dog').length} Dogs in {cat.toLowerCase()}</h1>
+        <h1 className="page__title">{byCls('Star').length} Stars, {byCls('Plowhorse').length} Plowhorses and {byCls('Puzzle').length} Puzzles in {cat.toLowerCase()}</h1>
         <p className="page__lead">Each menu item with a recipe cost (HPP) is placed by how often it sells and how much it earns per portion after ingredient cost. Prices are the average actually charged in the POS, before discounts. Add-ons such as sambal and extra rice are left out.</p>
       </div>
 
@@ -31,7 +30,7 @@ export function MenuEng({ month }: { month: string }) {
       </div>
 
       <div className="stats">
-        {(['Star', 'Plowhorse', 'Puzzle', 'Dog'] as const).map((c) => (
+        {(['Star', 'Plowhorse', 'Puzzle'] as const).map((c) => (
           <div className="stat glass" key={c}><span>{c}s</span><b>{byCls(c).length}</b><small>{ACTION[c][0]}</small></div>
         ))}
       </div>
@@ -44,7 +43,7 @@ export function MenuEng({ month }: { month: string }) {
         </Panel>
         <Panel title="What to do with each group">
           <ul className="notes">
-            {(['Star', 'Plowhorse', 'Puzzle', 'Dog'] as const).map((c) => (
+            {(['Star', 'Plowhorse', 'Puzzle'] as const).map((c) => (
               <li key={c}><span className={`cls cls--${c}`}>{c}</span> {ACTION[c][1]} {byCls(c).length > 0 && <><br /><small>{byCls(c).slice(0, 4).map((r) => r.item).join(', ')}{byCls(c).length > 4 ? ` and ${byCls(c).length - 4} more` : ''}</small></>}</li>
             ))}
           </ul>

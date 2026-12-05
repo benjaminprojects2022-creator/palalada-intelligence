@@ -44,7 +44,7 @@ export function Guest() {
           </Panel>
           <Panel title="Dishes named in reviews" sub="With their menu-engineering group for November.">
             <ul className="notes">{items.map((i) => { const c = menuClassOf(i); return <li key={i}>{i} <small>({itemCount.get(i)})</small> {c && <span className={`cls cls--${c}`}>{c}</span>}</li>; })}</ul>
-            <p className="note">Oseng Kecipir is praised in two reviews but sells little: a candidate for staff to recommend. Rujak Buah is also a Dog with a strong review. Iga Sapi Bakar and Rendang drew the one low rating (overcooked, dry): worth a recipe and consistency check.</p>
+            <p className="note">Oseng Kecipir is praised in two reviews but sells little: a candidate for staff to recommend. Rujak Buah is also a Puzzle with a strong review. Iga Sapi Bakar and Rendang drew the one low rating (overcooked, dry): worth a recipe and consistency check.</p>
           </Panel>
         </div>
       </div>

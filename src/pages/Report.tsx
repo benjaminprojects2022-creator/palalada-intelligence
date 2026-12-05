@@ -18,7 +18,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
   const top = items.filter((r) => r.month === month && ['Food', 'Beverage', 'Coffee'].includes(r.category)).sort((a, c) => c.sales - a.sales).slice(0, 5);
   const eng = menuEng(month, 'Food');
   const stars = eng.rows.filter((r) => r.cls === 'Star').sort((a, c) => c.totalCm - a.totalCm).slice(0, 5);
-  const dogs = eng.rows.filter((r) => r.cls === 'Dog').sort((a, c) => a.totalCm - c.totalCm).slice(0, 5);
+  const puzzles = eng.rows.filter((r) => r.cls === 'Puzzle').sort((a, c) => c.totalCm - a.totalCm).slice(0, 5);
   const rc = recipeByCat(month);
   const sup = suppliers.filter((s) => s.month === month).sort((a, c) => c.amount - a.amount);
   const g = groupBillsOf(month), sets = setMenus(month), res = reservations.filter((r) => r.month === month);
@@ -33,7 +33,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
       <p>Best sellers: {top.map((t) => `${t.item} (${rpM(t.sales)})`).join(', ')}.</p></> },
     menu: { title: 'Menu performance', status: 'partial', body: <>
       <p>Food items with a recipe cost: {eng.rows.length}. Stars (popular and profitable): {stars.map((s) => s.item).join(', ') || 'none'}.</p>
-      <p>Dogs to review (sell less, earn less): {dogs.map((s) => s.item).join(', ') || 'none'}. {eng.uncosted.length} food items sold have no recipe cost yet.</p></> },
+      <p>Puzzles to push (sell less): {puzzles.map((s) => s.item).join(', ') || 'none'}. {eng.uncosted.length} food items sold have no recipe cost yet.</p></> },
     cost: { title: 'Food and beverage cost', status: 'partial', body: <>
       <p>Recipe cost {rc[3].pct != null ? pct(rc[3].pct) : 'N/A'} of the sales it covers ({pct(rc[3].coverage ?? 0)} of F&B sales): food {rc[0].pct != null ? pct(rc[0].pct) : 'N/A'}, beverage {rc[1].pct != null ? pct(rc[1].pct) : 'N/A'}, coffee {rc[2].pct != null ? pct(rc[2].pct) : 'N/A'}.</p>
       <p>F&B stock received in the POS: {rpM(si.total)}, {pct(si.pct)} of net revenue. Actual cost needs priced stock counts and is not available yet.</p></> },
@@ -61,7 +61,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
   const opps: string[] = [];
   if (stars.length) opps.push(`Stars to keep at the front of the menu: ${stars.slice(0, 3).map((s) => s.item).join(', ')}.`);
   if (sets.length) opps.push(`Set menus sold ${int(sum(sets, (s) => s.units))} portions; groups and events remain a steady channel.`);
-  if (dogs.length) opps.push(`Items to review: ${dogs.slice(0, 3).map((s) => s.item).join(', ')}.`);
+  if (puzzles.length) opps.push(`Items for staff to recommend: ${puzzles.slice(0, 3).map((s) => s.item).join(', ')}.`);
   return [S.exec,
     { title: 'Revenue', status: 'available', body: S.sales.body },
     { title: 'Cost structure', status: 'partial', body: <>{S.cost.body}{S.purch.body}</> },

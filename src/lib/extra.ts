@@ -21,9 +21,10 @@ export const netOf = (m: string) => months.find((x) => x.month === m)!.net_sales
 
 // ---------- menu engineering ----------
 export const ADDON = /^(sambal|extra|add |oat milk|nasi putih|nasi uduk ala carte|nasi kecombrang|kerupuk|take away|keripik|kacang)/i;
-export type EngRow = { item: string; category: string; units: number; sales: number; price: number; hpp: number; cm: number; costPct: number; totalCm: number; mix: number; cls: 'Star' | 'Plowhorse' | 'Puzzle' | 'Dog' };
+export type EngRow = { item: string; category: string; units: number; sales: number; price: number; hpp: number; cm: number; costPct: number; totalCm: number; mix: number; cls: 'Star' | 'Plowhorse' | 'Puzzle' };
 
-/** Kasavana–Smith menu engineering: popular when share of portions ≥ 70% of an equal share; high margin when CM ≥ the weighted average CM. */
+/** Menu engineering (Kasavana–Smith thresholds): popular when share of portions ≥ 70% of an equal share; high margin when CM ≥ the weighted average CM.
+ *  Management uses three groups: every item below the popularity line is a Puzzle, whatever its margin. */
 export function menuEng(month: string, category: string) {
   const hpp = new Map(itemCosts.map((c) => [c.item, c.hpp]));
   const rows = items.filter((r) => r.month === month && r.category === category && r.units > 0 && hpp.has(r.item) && !ADDON.test(r.item));
@@ -34,7 +35,7 @@ export function menuEng(month: string, category: string) {
   });
   const cmAvg = base.length ? sum(base, (r) => r.totalCm) / units : 0;
   const popLine = base.length ? (0.7 / base.length) * 100 : 0;
-  const out: EngRow[] = base.map((r) => ({ ...r, cls: r.mix >= popLine ? (r.cm >= cmAvg ? 'Star' : 'Plowhorse') : r.cm >= cmAvg ? 'Puzzle' : 'Dog' }));
+  const out: EngRow[] = base.map((r) => ({ ...r, cls: r.mix >= popLine ? (r.cm >= cmAvg ? 'Star' : 'Plowhorse') : 'Puzzle' }));
   const uncosted = items.filter((r) => r.month === month && r.category === category && r.units > 0 && !hpp.has(r.item) && !ADDON.test(r.item));
   return { rows: out, cmAvg, popLine, uncosted };
 }
