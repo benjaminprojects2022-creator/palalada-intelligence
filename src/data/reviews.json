@@ -678,5 +678,82 @@
   ],
   "watch": [],
   "summary": "Perfect for lunch with friends."
+ },
+ {
+  "id": 31,
+  "source": "Google",
+  "posted": "3 bulan lalu",
+  "month": "2026-09",
+  "rating": 5,
+  "food": 5,
+  "service": 5,
+  "atmosphere": 5,
+  "meal": "Lunch",
+  "spend": "Rp 225–250rb",
+  "lang": "RU",
+  "group": null,
+  "items": [
+   "Mie Goreng Jawa",
+   "Rujak Buah"
+  ],
+  "praise": [
+   "Food taste"
+  ],
+  "watch": [],
+  "summary": "Very tasty; ordered mie goreng Jawa and rujak, the rujak excellent. Happy with food and drinks."
+ },
+ {
+  "id": 32,
+  "source": "Google",
+  "posted": "2 bulan lalu",
+  "month": "2026-10",
+  "rating": 5,
+  "food": null,
+  "service": null,
+  "atmosphere": null,
+  "meal": null,
+  "spend": null,
+  "lang": "–",
+  "group": null,
+  "items": [],
+  "praise": [],
+  "watch": [],
+  "summary": "Rating with photos only (interior and night view), no text."
+ },
+ {
+  "id": 33,
+  "source": "Google",
+  "posted": "3 bulan lalu",
+  "month": "2026-09",
+  "rating": 5,
+  "food": null,
+  "service": null,
+  "atmosphere": null,
+  "meal": null,
+  "spend": null,
+  "lang": "–",
+  "group": null,
+  "items": [],
+  "praise": [],
+  "watch": [],
+  "summary": "Rating with photos only (sunset from the terrace), no text."
+ },
+ {
+  "id": 34,
+  "source": "Google",
+  "posted": "3 bulan lalu",
+  "month": "2026-09",
+  "rating": 5,
+  "food": null,
+  "service": null,
+  "atmosphere": null,
+  "meal": null,
+  "spend": null,
+  "lang": "–",
+  "group": null,
+  "items": [],
+  "praise": [],
+  "watch": [],
+  "summary": "Rating with a photo only (night view), no text."
  }
 ]

@@ -46,7 +46,7 @@ export const DATASETS: DatasetRow[] = [
   { name: 'Stock counts (quantities)', source: 'SO forms', byMonth: { '2026-08': 'na', '2026-09': 'na', '2026-10': 'partial', '2026-11': 'partial' }, note: 'No prices, so no stock value' },
   { name: 'Waste and breakage', source: 'Waste logs', byMonth: all('available') },
   { name: 'Budgets and targets', source: 'Management', byMonth: all('pending') },
-  { name: 'Guest reviews', source: 'Google reviews (screenshots)', byMonth: { '2026-08': 'na', '2026-09': 'partial', '2026-10': 'partial', '2026-11': 'partial' }, note: '30 Google reviews entered; month approximate' },
+  { name: 'Guest reviews', source: 'Google reviews (screenshots)', byMonth: { '2026-08': 'na', '2026-09': 'partial', '2026-10': 'partial', '2026-11': 'partial' }, note: '34 Google reviews entered; month approximate' },
   { name: 'Reservations (counts)', source: 'Reservation book', byMonth: { '2026-08': 'na', '2026-09': 'na', '2026-10': 'available', '2026-11': 'available' } },
   { name: 'Consignment sales', source: 'iSeller consignment report', byMonth: { '2026-08': 'na', '2026-09': 'available', '2026-10': 'available', '2026-11': 'available' } },
   { name: 'Marketing spend and campaigns', source: 'Manual entry', byMonth: all('pending') },
