@@ -10,9 +10,16 @@ import { Completeness } from './pages/Completeness';
 import { Planned } from './pages/Planned';
 import { Financial } from './pages/Financial';
 import { Summary } from './pages/Summary';
+import { MenuEng } from './pages/MenuEng';
+import { FnbCost } from './pages/FnbCost';
+import { Inventory } from './pages/Inventory';
+import { Operations } from './pages/Operations';
+import { Marketing } from './pages/Marketing';
+import { Annual } from './pages/Annual';
+import { Report } from './pages/Report';
 
 const GROUPS: ModuleDef['group'][] = ['Overview', 'Performance', 'Operations', 'Reporting', 'Data & settings'];
-const NO_PERIOD = new Set(['summary', 'completeness', 'import', 'settings']);
+const NO_PERIOD = new Set(['summary', 'annual', 'completeness', 'import', 'settings']);
 
 function useRoute() {
   const read = () => (window.location.hash.replace(/^#\/?/, '') || 'summary').split('?')[0];
@@ -39,6 +46,14 @@ export function App() {
   else if (mod.id === 'executive') page = <Executive month={month} />;
   else if (mod.id === 'sales') page = <Sales month={month} />;
   else if (mod.id === 'financial') page = <Financial month={month} />;
+  else if (mod.id === 'menu') page = <MenuEng month={month} />;
+  else if (mod.id === 'fnb-cost') page = <FnbCost month={month} />;
+  else if (mod.id === 'inventory') page = <Inventory month={month} />;
+  else if (mod.id === 'operations') page = <Operations month={month} />;
+  else if (mod.id === 'marketing') page = <Marketing month={month} />;
+  else if (mod.id === 'annual') page = <Annual />;
+  else if (mod.id === 'monthly') page = <Report key="m" month={month} kind="monthly" />;
+  else if (mod.id === 'shareholder') page = <Report key="s" month={month} kind="shareholder" />;
   else if (mod.id === 'completeness') page = <Completeness />;
   else page = <Planned mod={mod} />;
 

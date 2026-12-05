@@ -114,3 +114,34 @@ export function MixBar({ parts }: { parts: { label: string; value: number; color
     </div>
   );
 }
+
+/** Menu-engineering matrix: x = share of portions, y = contribution margin per portion; lines at the two thresholds. */
+export function Quadrant({ points, xLine, yLine, color }: {
+  points: { key: string; x: number; y: number; label: string; tip: ReactNode[] }[]; xLine: number; yLine: number; color: (k: string) => string;
+}) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [tip, setTip] = useState<Tip>(null);
+  const h = 320, m = { t: 14, r: 12, b: 34, l: 46 };
+  const x = scaleLinear().domain([0, Math.max(...points.map((p) => p.x), xLine) * 1.08]).nice().range([m.l, w - m.r]);
+  const y = scaleLinear().domain([Math.min(0, ...points.map((p) => p.y)), Math.max(...points.map((p) => p.y), yLine) * 1.08]).nice().range([h - m.b, m.t]);
+  const lab = ['Puzzle', 'Star', 'Dog', 'Plowhorse'];
+  return (
+    <div className="chart" ref={ref} onMouseLeave={() => setTip(null)}>
+      <svg width={w} height={h} role="img" aria-label="Menu engineering matrix">
+        {y.ticks(4).map((t) => <g key={t}><line x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} className="grid" /><text x={m.l - 6} y={y(t) + 4} textAnchor="end" className="axis">{Math.round(t / 1000)}rb</text></g>)}
+        {x.ticks(5).map((t) => <text key={t} x={x(t)} y={h - m.b + 16} textAnchor="middle" className="axis">{t}%</text>)}
+        <line x1={x(xLine)} x2={x(xLine)} y1={m.t} y2={h - m.b} className="refline" />
+        <line x1={m.l} x2={w - m.r} y1={y(yLine)} y2={y(yLine)} className="refline" />
+        {[[m.l + 6, m.t + 12, 'start'], [w - m.r - 6, m.t + 12, 'end'], [m.l + 6, h - m.b - 8, 'start'], [w - m.r - 6, h - m.b - 8, 'end']].map(([px, py, a], i) => (
+          <text key={i} x={px as number} y={py as number} textAnchor={a as 'start' | 'end'} className="quad__lab">{lab[i]}s</text>
+        ))}
+        <text x={(m.l + w - m.r) / 2} y={h - 4} textAnchor="middle" className="axis">Share of portions sold →</text>
+        {points.map((p) => (
+          <circle key={p.key} cx={x(p.x)} cy={y(p.y)} r={6} fill={color(p.key)} fillOpacity={0.85} stroke="#fff" strokeWidth={1.5}
+            onMouseMove={(e) => { const r = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - r.left, y: e.clientY - r.top, lines: p.tip }); }} />
+        ))}
+      </svg>
+      <Tooltip tip={tip} width={w} />
+    </div>
+  );
+}

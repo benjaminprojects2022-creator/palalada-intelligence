@@ -2,20 +2,20 @@
 
 Management and shareholder reporting for Palalada Bali (Sira Village, Grand Outlet Bali). Built around the data Palalada has today; every KPI shows whether it is Available, Partial, Not available or Pending input, and missing values are never shown as zero.
 
-## Status: prototype v0.2 (Phase 2 of 7)
+## Status: prototype v0.3
 
 | Area | State |
 | --- | --- |
 | Design system (terracotta, gold, cream; liquid-glass panels; Source Serif 4 / Source Sans 3) | Done |
-| Sidebar with all 17 modules, collapsible, drawer on tablet and phone | Done |
-| Executive Overview, Sales & Revenue, Data Completeness | Working on real Aug–Nov 2026 data |
-| Other 14 modules | Listed with their planned phase and data status; no placeholder figures |
+| Sidebar with 16 modules, collapsible, drawer on tablet and phone (HR and Issues & Actions removed) | Done |
+| Sales Summary, Executive, Financial, Sales, Menu Engineering, F&B Cost, Inventory & Purchasing, Operational, Marketing, Monthly Report, Shareholder Report, Annual, Data Completeness | Working on real Aug–Nov 2026 data |
+| Guest Experience, Data Import Center, System Settings | Need manager input or the Phase 4 database; no placeholder figures |
 | Data storage | Prototype: cleaned data bundled as JSON in `src/data/`. Phase 4 moves it to Cloudflare D1 with imports |
 | Sign-in and roles | Not built yet (Phase 4: Cloudflare Access + server-side role checks). Until then keep the site behind Cloudflare Access or share the link privately |
 
 ## Data in `src/data/`
 
-Cleaned from the iSeller POS exports and outlet reports, 1 Aug – 30 Nov 2026: monthly totals, daily sales, paid bills (no customer names), product sales, hourly sales, payment mix, recipe cost (HPP), purchasing totals, stock-in, waste and control notes.
+Cleaned from the iSeller POS exports and outlet reports, 1 Aug – 30 Nov 2026: monthly totals, daily sales, paid bills (no customer names), product sales, hourly sales, payment mix, recipe cost (HPP), purchasing totals, stock-in, waste and control notes. Suppliers, petty cash, consignment, reservations (counts only), discount codes and stock counts are built by `python3 scripts/prep/prep_extra.py <uploads> src/data`; no guest or staff names are written out.
 
 PB1 tax, service charge, labour, utilities, rent and profit are handled by Finance and are deliberately not part of this app.
 
