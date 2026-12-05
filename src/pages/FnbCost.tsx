@@ -35,7 +35,7 @@ export function FnbCost({ month }: { month: string }) {
       <div className="grid-2">
         <Panel title="Recipe cost by category" sub="HPP × portions sold, over the sales of those same items.">
           <HBars rows={rc.slice(0, 4).filter((r) => r.pct != null).map((r) => ({ label: r.category, value: r.pct!, display: pct(r.pct!), sub: `covers ${pct(r.coverage ?? 0)} of ${r.category.toLowerCase()} sales` }))} />
-          <p className="note">Set menus use the cost per pax from the group-package costing sheet (including its 10% buffer). Bottled drinks, beer and wine have no recipe cost, so they are outside these figures.</p>
+          <p className="note">Set menus use the cost per pax from the group-package costing sheet (including its 10% buffer).</p>
         </Panel>
         <Panel title="Food & beverage stock received" sub="From POS stock-in, by group.">
           <HBars color="var(--clay)" rows={si.byGroup.map((g) => ({ label: g.group, value: g.amount, display: rpM(g.amount) }))} />

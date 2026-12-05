@@ -14,7 +14,7 @@ type Cat = 'Food' | 'Beverage' | 'Coffee';
 
 export function MenuEng({ month }: { month: string }) {
   const [cat, setCat] = useState<Cat>('Food');
-  const { rows, cmAvg, popLine, uncosted } = menuEng(month, cat);
+  const { rows, cmAvg, popLine } = menuEng(month, cat);
   const byCls = (c: EngRow['cls']) => rows.filter((r) => r.cls === c).sort((a, b) => b.totalCm - a.totalCm);
   const sorted = [...rows].sort((a, b) => b.totalCm - a.totalCm);
   return (
@@ -65,7 +65,6 @@ export function MenuEng({ month }: { month: string }) {
             </tbody>
           </table>
         </div>
-        {uncosted.length > 0 && <p className="note">{uncosted.length} {cat.toLowerCase()} items sold this month have no recipe cost yet, so they are not placed: {uncosted.slice(0, 8).map((r) => r.item).join(', ')}{uncosted.length > 8 ? ' …' : ''}.</p>}
       </Panel>
     </div>
   );
