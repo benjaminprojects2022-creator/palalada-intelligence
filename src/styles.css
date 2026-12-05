@@ -188,6 +188,32 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 
 .scrim { display: none; }
 
+/* sales summary (plain-language page for owners) */
+.hero-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 32px; flex-wrap: wrap; padding: clamp(18px, 3vw, 32px); border-radius: 24px; }
+.hero-total__main { display: flex; flex-direction: column; gap: 4px; }
+.hero-total__k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); }
+.hero-total__v { font-family: var(--serif); font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 700; line-height: 1; color: var(--terracotta-deep); font-variant-numeric: tabular-nums; }
+.hero-total__s { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.hero-total__facts { display: grid; grid-template-columns: repeat(2, minmax(8rem, 1fr)); gap: 12px 28px; }
+.hero-total__facts div { display: flex; flex-direction: column; }
+.hero-total__facts b { font-family: var(--serif); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.hero-total__facts span { font-size: 13px; color: var(--ink-soft); }
+.month-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 14px; }
+.month-card { padding: 18px; border-radius: 20px; display: flex; flex-direction: column; gap: 6px; }
+.month-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.month-card h3 { font-size: 20px; }
+.month-card header .muted { font-size: 12.5px; }
+.month-card__sales { font-family: var(--serif); font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.month-card__vs { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.month-card dl { margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.month-card dt { font-size: 12px; color: var(--ink-soft); }
+.month-card dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.plain-chg { display: inline-flex; align-items: baseline; gap: 4px; align-self: flex-start; font-weight: 700; font-size: 14px; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.plain-chg--up { color: #fff; background: var(--good); }
+.plain-chg--down { color: #fff; background: var(--bad); }
+.plain-chg--first { color: var(--ink-soft); background: rgba(110, 60, 30, 0.08); font-weight: 600; }
+.table--plain td, .table--plain th { font-size: 15px; }
+
 /* tablet and phone: sidebar becomes a drawer */
 @media (max-width: 900px) {
   .app, .app--collapsed { grid-template-columns: minmax(0, 1fr); --side: 280px; }

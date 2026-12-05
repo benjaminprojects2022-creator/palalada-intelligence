@@ -9,12 +9,13 @@ import { Sales } from './pages/Sales';
 import { Completeness } from './pages/Completeness';
 import { Planned } from './pages/Planned';
 import { Financial } from './pages/Financial';
+import { Summary } from './pages/Summary';
 
 const GROUPS: ModuleDef['group'][] = ['Overview', 'Performance', 'Operations', 'Reporting', 'Data & settings'];
-const NO_PERIOD = new Set(['completeness', 'import', 'settings']);
+const NO_PERIOD = new Set(['summary', 'completeness', 'import', 'settings']);
 
 function useRoute() {
-  const read = () => (window.location.hash.replace(/^#\/?/, '') || 'executive').split('?')[0];
+  const read = () => (window.location.hash.replace(/^#\/?/, '') || 'summary').split('?')[0];
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => setRoute(read());
@@ -34,7 +35,8 @@ export function App() {
   useEffect(() => { setDrawer(false); window.scrollTo(0, 0); document.title = `${mod.label} · Palalada Intelligence`; }, [route]);
 
   let page;
-  if (mod.id === 'executive') page = <Executive month={month} />;
+  if (mod.id === 'summary') page = <Summary />;
+  else if (mod.id === 'executive') page = <Executive month={month} />;
   else if (mod.id === 'sales') page = <Sales month={month} />;
   else if (mod.id === 'financial') page = <Financial month={month} />;
   else if (mod.id === 'completeness') page = <Completeness />;

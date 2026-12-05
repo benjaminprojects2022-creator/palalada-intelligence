@@ -7,6 +7,7 @@ export type ModuleDef = {
 };
 
 export const MODULES: ModuleDef[] = [
+  { id: 'summary', label: 'Sales Summary', group: 'Overview', icon: 'chart', phase: 3, built: true, status: 'available', summary: 'Total sales since opening and each month compared with the one before, in plain words.', feeds: ['POS sales', 'Covers'] },
   { id: 'executive', label: 'Executive Overview', group: 'Overview', icon: 'home', phase: 3, built: true, status: 'partial', summary: 'Headline revenue, guests, cost ratios and commentary for the selected month.', feeds: ['POS sales', 'Transactions', 'Covers', 'HPP', 'Purchasing'] },
   { id: 'financial', label: 'Financial Performance', group: 'Performance', icon: 'wallet', phase: 3, built: true, status: 'partial', summary: 'Gross and net revenue, discounts, and purchasing against revenue.', feeds: ['POS sales', 'Purchasing'] },
   { id: 'sales', label: 'Sales & Revenue', group: 'Performance', icon: 'chart', phase: 3, built: true, status: 'available', summary: 'Daily and hourly sales, payment mix, best and slow sellers.', feeds: ['POS sales', 'Sales by hour', 'Product sales', 'Payments'] },
