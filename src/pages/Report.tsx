@@ -53,7 +53,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
   };
   if (kind === 'monthly') return [S.exec, S.sales, S.menu, S.cost, S.purch, S.ops, S.mkt, S.guest, S.fin];
   const risks: string[] = [];
-  if (b.gross < TARGET.min) risks.push(`Gross sales of ${rpM(b.gross)} were below the Rp 250jt monthly minimum.`);
+  if (b.collected < TARGET.min) risks.push(`Guests paid ${rpM(b.collected)} including tax & service, below the Rp 250jt monthly minimum.`);
   if (b.purchasingPct != null && p?.purchasingPct != null && b.purchasingPct > p.purchasingPct) risks.push(`Purchasing rose to ${pct(b.purchasingPct)} of net revenue from ${pct(p.purchasingPct)}.`);
   if (p && b.net < p.net) risks.push(`Net revenue fell ${pct(Math.abs((b.net / p.net - 1) * 100))} against ${MONTH_NAMES[pm!]}.`);
   if (g.share > 25) risks.push(`${pct(g.share)} of sales came from group bills, so a few large bookings move the month.`);

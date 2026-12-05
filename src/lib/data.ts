@@ -79,8 +79,8 @@ export const SOURCES = {
   waste: 'Waste & breakage logs',
 };
 
-// Management sales targets, gross sales (Penjualan Kotor, before discounts, excl. tax & service) per month.
-export const TARGET = { min: 250_000_000, goal: 300_000_000 };
-export type TargetState = 'goal' | 'min' | 'below';
-export const targetState = (gross: number): TargetState => (gross >= TARGET.goal ? 'goal' : gross >= TARGET.min ? 'min' : 'below');
-export const TARGET_LABEL: Record<TargetState, string> = { goal: 'Target reached', min: 'Above minimum', below: 'Below minimum' };
+// Management sales targets per month, measured on what guests paid (incl. tax & service).
+export const TARGET = { min: 250_000_000, goal: 300_000_000, high: 500_000_000 };
+export type TargetState = 'high' | 'goal' | 'min' | 'below';
+export const targetState = (paid: number): TargetState => (paid >= TARGET.high ? 'high' : paid >= TARGET.goal ? 'goal' : paid >= TARGET.min ? 'min' : 'below');
+export const TARGET_LABEL: Record<TargetState, string> = { high: 'Above Rp 500jt', goal: 'Target reached', min: 'Above minimum', below: 'Below minimum' };
