@@ -6,7 +6,6 @@ import { Icon } from './components/Icon';
 import { StatusBadge } from './components/ui';
 import { Executive } from './pages/Executive';
 import { Sales } from './pages/Sales';
-import { Completeness } from './pages/Completeness';
 import { Planned } from './pages/Planned';
 import { Financial } from './pages/Financial';
 import { Summary } from './pages/Summary';
@@ -16,7 +15,6 @@ import { Inventory } from './pages/Inventory';
 import { Operations } from './pages/Operations';
 import { Marketing } from './pages/Marketing';
 import { Annual } from './pages/Annual';
-import { Report } from './pages/Report';
 import { Guest } from './pages/Guest';
 
 const GROUPS: ModuleDef['group'][] = ['Overview', 'Performance', 'Operations', 'Reporting', 'Data & settings'];
@@ -54,9 +52,6 @@ export function App() {
   else if (mod.id === 'marketing') page = <Marketing month={month} />;
   else if (mod.id === 'guest') page = <Guest />;
   else if (mod.id === 'annual') page = <Annual />;
-  else if (mod.id === 'monthly') page = <Report key="m" month={month} kind="monthly" />;
-  else if (mod.id === 'shareholder') page = <Report key="s" month={month} kind="shareholder" />;
-  else if (mod.id === 'completeness') page = <Completeness />;
   else page = <Planned mod={mod} />;
 
   return (
@@ -73,7 +68,7 @@ export function App() {
           <button className="icon-btn sidebar__close" onClick={() => setDrawer(false)} aria-label="Close menu"><Icon name="x" /></button>
         </div>
         <nav className="nav">
-          {GROUPS.map((g) => (
+          {GROUPS.filter((g) => MODULES.some((m) => m.group === g)).map((g) => (
             <div className="nav__group" key={g}>
               <p className="nav__heading">{g}</p>
               {MODULES.filter((m) => m.group === g).map((m) => (

@@ -17,12 +17,7 @@ export const MODULES: ModuleDef[] = [
   { id: 'operations', label: 'Operational Performance', group: 'Operations', icon: 'clipboard', phase: 5, built: true, status: 'partial', summary: 'Waste, breakage, sales controls, SOP and incident observations.', feeds: ['Waste logs', 'Sales control', 'Daily Ops Report'] },
   { id: 'guest', label: 'Guest Experience', group: 'Operations', icon: 'heart', phase: 5, built: true, status: 'partial', summary: 'Google reviews: ratings, what guests praise, things to watch and dishes they name.', feeds: ['Google reviews', 'Manual entry'] },
   { id: 'marketing', label: 'Marketing & Business Dev.', group: 'Operations', icon: 'megaphone', phase: 5, built: true, status: 'available', summary: 'Groups, set menus, reservations, discount codes, consignment and marketing spend.', feeds: ['Discount codes', 'Reservations', 'Consignment', 'Petty cash'] },
-  { id: 'monthly', label: 'Monthly Management Report', group: 'Reporting', icon: 'file', phase: 6, built: true, status: 'partial', summary: '13-section monthly report, each section marked by data status, with PDF export.', feeds: ['All modules'] },
-  { id: 'shareholder', label: 'Shareholder Report', group: 'Reporting', icon: 'briefcase', phase: 6, built: true, status: 'partial', summary: 'Executive summary, revenue, cost structure, risks and opportunities.', feeds: ['All modules'] },
   { id: 'annual', label: 'Annual Performance', group: 'Reporting', icon: 'calendar', phase: 6, built: true, status: 'partial', summary: 'Year view from August 2026, monthly trends and achievements.', feeds: ['All modules'] },
-  { id: 'import', label: 'Data Import Center', group: 'Data & settings', icon: 'upload', phase: 4, built: false, status: 'pending', summary: 'Upload, preview, map, validate and confirm each month’s files.', feeds: ['Excel / CSV uploads'] },
-  { id: 'completeness', label: 'Data Completeness', group: 'Data & settings', icon: 'check', phase: 4, built: true, status: 'available', summary: 'Which datasets and KPIs are available, partial or missing.', feeds: ['Import log', 'Rules below'] },
-  { id: 'settings', label: 'System Settings', group: 'Data & settings', icon: 'settings', phase: 4, built: false, status: 'pending', summary: 'Users and roles, group-bill threshold and cost targets.', feeds: ['Admin'] },
 ];
 
 export const STATUS_LABEL: Record<Status, string> = {
