@@ -43,8 +43,8 @@ export function menuEng(month: string, category: string) {
 // ---------- F&B cost ----------
 export function recipeByCat(month: string) {
   const hpp = new Map(itemCosts.map((c) => [c.item, c.hpp]));
-  return ['Food', 'Beverage', 'Coffee', 'All'].map((c) => {
-    const inCat = (r: { month: string; category: string }) => r.month === month && (c === 'All' ? ['Food', 'Beverage', 'Coffee'].includes(r.category) : r.category === c);
+  return ['Food', 'Beverage', 'Coffee', 'Group package', 'All'].map((c) => {
+    const inCat = (r: { month: string; category: string }) => r.month === month && (c === 'All' ? ['Food', 'Beverage', 'Coffee', 'Group package'].includes(r.category) : r.category === c);
     const costed = items.filter((r) => inCat(r) && hpp.has(r.item) && r.units > 0);
     const sales = sum(costed, (r) => r.sales), cost = sum(costed, (r) => hpp.get(r.item)! * r.units);
     const all = sum(items.filter(inCat), (r) => r.sales);

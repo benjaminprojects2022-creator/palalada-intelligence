@@ -40,7 +40,7 @@ export const DATASETS: DatasetRow[] = [
   { name: 'Covers (pax)', source: 'Table report / monthly reports', byMonth: all('available') },
   { name: 'Discount codes', source: 'iSeller', byMonth: all('available') },
   { name: 'Sales invoiced outside the POS', source: 'Group-event invoices', byMonth: { '2026-08': 'na', '2026-09': 'na', '2026-10': 'na', '2026-11': 'available' }, note: '1 group dinner in November (Rp 14,0M net)' },
-  { name: 'Recipe cost (HPP)', source: 'Resep & HPP 2026', byMonth: all('partial'), note: 'Bottled drinks, beer, wine and set menus have no HPP' },
+  { name: 'Recipe cost (HPP)', source: 'Resep & HPP 2026', byMonth: all('partial'), note: 'Set menus from the group-package costing; bottled drinks, beer and wine have no HPP' },
   { name: 'Supplier invoices', source: 'Kredit Supplier sheet', byMonth: all('available') },
   { name: 'Petty cash', source: 'Outlet report', byMonth: { '2026-08': 'na', '2026-09': 'available', '2026-10': 'available', '2026-11': 'available' }, note: 'Line detail for Sept–Nov' },
   { name: 'Stock received (stock-in)', source: 'iSeller', byMonth: all('available') },

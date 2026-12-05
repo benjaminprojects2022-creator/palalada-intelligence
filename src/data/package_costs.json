@@ -1,0 +1,6 @@
+[
+ {"item": "Serai Wangi Set", "category": "Group package", "hpp": 35782, "menu_id": "G150", "recipe": "Group Package G150 Light Set (COGS per pax incl. 10% buffer)", "list_price": 150000, "match": "package"},
+ {"item": "Kunyit Emas Set", "category": "Group package", "hpp": 57938, "menu_id": "G250", "recipe": "Group Package G250 Standard Set (COGS per pax incl. 10% buffer)", "list_price": 250000, "match": "package"},
+ {"item": "Pala Banda Set", "category": "Group package", "hpp": 104787, "menu_id": "G450", "recipe": "Group Package G450 Deluxe Set (COGS per pax incl. 10% buffer)", "list_price": 450000, "match": "package"},
+ {"item": "Special Event 450K++", "category": "Group package", "hpp": 104787, "menu_id": "G450", "recipe": "Assumed same as the G450 Pala Banda set", "list_price": 450000, "match": "assumed"}
+]

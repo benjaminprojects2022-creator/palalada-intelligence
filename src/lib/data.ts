@@ -11,6 +11,7 @@ import purchasingRaw from '../data/purchasing.json';
 import stockinRaw from '../data/pos_stockin.json';
 import controlsRaw from '../data/controls.json';
 import manualRaw from '../data/manual_sales.json';
+import packageCostsRaw from '../data/package_costs.json';
 
 export type Month = {
   month: string; label: string; days: number; net_sales: number; gross_sales: number; collected: number;
@@ -55,7 +56,8 @@ export const bills = merged.bs;
 export const items = merged.its;
 export const hourly = (hourlyRaw as Hourly[]).map((h) => ({ ...h, net_sales: h.net_sales + manualSales.filter((x) => x.date.startsWith(h.month) && x.hour === h.hour).reduce((a, x) => a + x.net_sales, 0) }));
 export const payments = paymentsRaw as Payment[];
-export const itemCosts = itemCostsRaw as ItemCost[];
+// Recipe HPP per portion, plus group-package COGS per pax from the Group Package costing sheet.
+export const itemCosts = [...(itemCostsRaw as ItemCost[]), ...(packageCostsRaw as ItemCost[])];
 export const purchasing = purchasingRaw as Purchasing[];
 export const stockin = stockinRaw as StockIn[];
 export const controls = controlsRaw as Control[];

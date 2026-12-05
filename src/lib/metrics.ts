@@ -28,7 +28,7 @@ export function recipeCost(m: string) {
   const rows = items.filter((r) => r.month === m && hpp.has(r.item) && r.units > 0);
   const cost = sum(rows, (r) => (hpp.get(r.item) as number) * r.units);
   const sales = sum(rows, (r) => r.sales);
-  const fnb = sum(items.filter((r) => r.month === m && ['Food', 'Beverage', 'Coffee'].includes(r.category)), (r) => r.sales);
+  const fnb = sum(items.filter((r) => r.month === m && ['Food', 'Beverage', 'Coffee', 'Group package'].includes(r.category)), (r) => r.sales);
   return { cost, sales, pct: sales ? (cost / sales) * 100 : null, coverage: fnb ? (sales / fnb) * 100 : 0 };
 }
 

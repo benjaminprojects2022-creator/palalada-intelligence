@@ -77,7 +77,7 @@ export function Executive({ month }: { month: string }) {
         <Panel title="What this month's figures cover" sub="Data status for the headline numbers.">
           <ul className="statuslist">
             <li><StatusBadge status="available" /> Revenue, bills, covers, sales mix, group bills</li>
-            <li><StatusBadge status="partial" /> F&B cost uses recipe cost (HPP); bottled drinks, wine and set menus have no HPP</li>
+            <li><StatusBadge status="partial" /> F&B cost uses recipe cost (HPP) and set-menu costing; bottled drinks, beer and wine have no HPP</li>
             <li><StatusBadge status={b.purchasing == null ? 'na' : 'available'} /> Purchasing {b.purchasing == null ? 'report not available' : `${rpM(b.purchasing)} (suppliers + petty cash)`}</li>
             <li><StatusBadge status="not_applicable" /> PB1, service charge, labour, utilities, rent and profit: handled by Finance</li>
           </ul>

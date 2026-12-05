@@ -35,7 +35,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
       <p>Food items with a recipe cost: {eng.rows.length}. Stars (popular and profitable): {stars.map((s) => s.item).join(', ') || 'none'}.</p>
       <p>Puzzles to push (sell less): {puzzles.map((s) => s.item).join(', ') || 'none'}. {eng.uncosted.length} food items sold have no recipe cost yet.</p></> },
     cost: { title: 'Food and beverage cost', status: 'partial', body: <>
-      <p>Recipe cost {rc[3].pct != null ? pct(rc[3].pct) : 'N/A'} of the sales it covers ({pct(rc[3].coverage ?? 0)} of F&B sales): food {rc[0].pct != null ? pct(rc[0].pct) : 'N/A'}, beverage {rc[1].pct != null ? pct(rc[1].pct) : 'N/A'}, coffee {rc[2].pct != null ? pct(rc[2].pct) : 'N/A'}.</p>
+      <p>Recipe cost {rc[4].pct != null ? pct(rc[4].pct) : 'N/A'} of the sales it covers ({pct(rc[4].coverage ?? 0)} of F&B sales): food {rc[0].pct != null ? pct(rc[0].pct) : 'N/A'}, beverage {rc[1].pct != null ? pct(rc[1].pct) : 'N/A'}, coffee {rc[2].pct != null ? pct(rc[2].pct) : 'N/A'}, set menus {rc[3].pct != null ? pct(rc[3].pct) : 'N/A'}.</p>
       <p>F&B stock received in the POS: {rpM(si.total)}, {pct(si.pct)} of net revenue. Actual cost needs priced stock counts and is not available yet.</p></> },
     purch: { title: 'Purchasing and inventory', status: b.purchasing != null ? 'available' : 'na', body: b.purchasing != null ? <>
       <p>Purchasing {rpM(b.purchasing)}, {pct(b.purchasingPct!)} of net revenue{vs(b.purchasing, p?.purchasing)}. Supplier invoices {rpM(sum(sup, (s) => s.amount))} from {sup.length} suppliers{petty.find((t) => t.month === month)?.total ? `; petty cash ${rpM(petty.find((t) => t.month === month)!.total!)}` : ''}.</p>
