@@ -1,1 +1,56 @@
-[{"month": "2026-08", "kitchen_waste_kg": 5.3, "kitchen_waste_logs": 25, "bar_waste_kg": 4.9, "glasses_broken": 9, "comp_bills": null, "void_test_bills": null, "notes": ["POS stock receipts for August (including pre-opening deliveries from 24 July) total Rp 129,5M of food & beverage. Stock sent from the Foodmax warehouse on 28 August has no buying price in the POS, so it adds no cost here.", "The August report showed Rp 614,5M net sales and 9.676 items. The POS now shows Rp 614,8M and 9.783 items for 1–31 August, so some bills were edited or closed after the report was pulled."]}, {"month": "2026-09", "kitchen_waste_kg": 24.9, "kitchen_waste_logs": null, "bar_waste_kg": 6.0, "glasses_broken": 7, "comp_bills": null, "void_test_bills": null, "notes": []}, {"month": "2026-10", "kitchen_waste_kg": 13.7, "kitchen_waste_logs": null, "bar_waste_kg": 2.48, "glasses_broken": 11, "comp_bills": 3, "void_test_bills": 4, "notes": ["Of the 8 Rp 0 bills in the POS, the sales-control report explains 3 as complimentary (approved by Pak Kiki) and 4 as voids or POS tests. Bill #125-1525 (1 Oct) is on neither list.", "Group bills #117-1265, #117-1275 and #117-1282 were paid by bank transfer (BNI TRX) but are recorded in the POS as BNI card, so the payment mix overstates card.", "Manual retail sales of coasters (Rp 572rb) were rung outside the POS and are not in net sales."]}, {"month": "2026-11", "kitchen_waste_kg": 8.73, "kitchen_waste_logs": 26, "bar_waste_kg": 1.6, "glasses_broken": 4, "comp_bills": 1, "void_test_bills": 2, "notes": ["All 3 Rp 0 bills are explained in the sales-control report: 1 complimentary (approved by Pak Kiki) and 2 voids.", "Group bills #117-1300 and #125-1757 were paid by BNI transfer but are recorded in the POS as BNI card. #125-1778 is recorded as a BCA transfer but was paid by BCA card.", "Tatakan Kayu (Rp 990rb) was sold outside the POS and is not in net sales.", "Purchasing Rp 77,6M = supplier invoices Rp 63,6M + petty cash Rp 14,0M. Supplier invoices and POS stock-in differ for Jaya Perkasa (Rp 6,7M vs 11,8M) and Delta Satria/Equil (Rp 4,3M vs 6,3M).", "Glasses broken for November is from the bar breakage log (4 glasses); the bar glassware count is not in yet."]}]
+[
+ {
+  "month": "2026-08",
+  "kitchen_waste_kg": 5.3,
+  "kitchen_waste_logs": 25,
+  "bar_waste_kg": 4.9,
+  "glasses_broken": 9,
+  "comp_bills": null,
+  "void_test_bills": null,
+  "notes": [
+   "POS stock receipts for August (including pre-opening deliveries from 24 July) total Rp 129,5M of food & beverage. Stock sent from the Foodmax warehouse on 28 August has no buying price in the POS, so it adds no cost here.",
+   "The August report showed Rp 614,5M net sales and 9.676 items. The POS now shows Rp 614,8M and 9.783 items for 1–31 August, so some bills were edited or closed after the report was pulled."
+  ]
+ },
+ {
+  "month": "2026-09",
+  "kitchen_waste_kg": 24.9,
+  "kitchen_waste_logs": null,
+  "bar_waste_kg": 6.0,
+  "glasses_broken": 7,
+  "comp_bills": null,
+  "void_test_bills": null,
+  "notes": []
+ },
+ {
+  "month": "2026-10",
+  "kitchen_waste_kg": 13.7,
+  "kitchen_waste_logs": null,
+  "bar_waste_kg": 2.48,
+  "glasses_broken": 11,
+  "comp_bills": 3,
+  "void_test_bills": 4,
+  "notes": [
+   "Of the 8 Rp 0 bills in the POS, the sales-control report explains 3 as complimentary (approved by Pak Kiki) and 4 as voids or POS tests. Bill #125-1525 (1 Oct) is on neither list.",
+   "Group bills #117-1265, #117-1275 and #117-1282 were paid by bank transfer (BNI TRX) but are recorded in the POS as BNI card, so the payment mix overstates card.",
+   "Manual retail sales of coasters (Rp 572rb) were rung outside the POS and are not in net sales."
+  ]
+ },
+ {
+  "month": "2026-11",
+  "kitchen_waste_kg": 8.73,
+  "kitchen_waste_logs": 26,
+  "bar_waste_kg": 1.6,
+  "glasses_broken": 4,
+  "comp_bills": 1,
+  "void_test_bills": 2,
+  "notes": [
+   "Group dinner on 29 November (40 pax, Set Menu Pala Banda, invoice 0004-PLDB-11-2026) was invoiced outside the POS. It is added to November sales: Rp 14,0M net, Rp 16,2M with service and PB1.",
+   "All 3 Rp 0 bills are explained in the sales-control report: 1 complimentary (approved by Pak Kiki) and 2 voids.",
+   "Group bills #117-1300 and #125-1757 were paid by BNI transfer but are recorded in the POS as BNI card. #125-1778 is recorded as a BCA transfer but was paid by BCA card.",
+   "Tatakan Kayu (Rp 990rb) was sold outside the POS and is not in net sales.",
+   "Purchasing Rp 77,6M = supplier invoices Rp 63,6M + petty cash Rp 14,0M. Supplier invoices and POS stock-in differ for Jaya Perkasa (Rp 6,7M vs 11,8M) and Delta Satria/Equil (Rp 4,3M vs 6,3M).",
+   "Glasses broken for November is from the bar breakage log (4 glasses); the bar glassware count is not in yet."
+  ]
+ }
+]

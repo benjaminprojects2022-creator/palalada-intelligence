@@ -10,6 +10,7 @@ import itemCostsRaw from '../data/item_costs.json';
 import purchasingRaw from '../data/purchasing.json';
 import stockinRaw from '../data/pos_stockin.json';
 import controlsRaw from '../data/controls.json';
+import manualRaw from '../data/manual_sales.json';
 
 export type Month = {
   month: string; label: string; days: number; net_sales: number; gross_sales: number; collected: number;
@@ -26,11 +27,33 @@ export type Purchasing = { month: string; total: number; supplier_credit: number
 export type StockIn = { month: string; group: string; amount: number; lines: number };
 export type Control = { month: string; kitchen_waste_kg: number | null; bar_waste_kg: number | null; glasses_broken: number | null; notes: string[] };
 
-export const months = monthsRaw as Month[];
-export const daily = dailyRaw as Day[];
-export const bills = billsRaw as Bill[];
-export const items = itemsRaw as Item[];
-export const hourly = hourlyRaw as Hourly[];
+/** Sales invoiced outside the POS (group events). Added on top of the POS figures; listed on the Data Completeness page. */
+export type ManualSale = { ref: string; date: string; hour: number; what: string; item: string; category: string; units: number; pax: number; net_sales: number; gross_sales: number; collected: number; note: string };
+export const manualSales = manualRaw as ManualSale[];
+
+function withManual() {
+  const ms = (monthsRaw as Month[]).map((m) => ({ ...m }));
+  const ds = (dailyRaw as Day[]).map((d) => ({ ...d }));
+  const bs = [...(billsRaw as Bill[])];
+  const its = (itemsRaw as Item[]).map((i) => ({ ...i }));
+  for (const x of manualSales) {
+    const mk = x.date.slice(0, 7);
+    const m = ms.find((r) => r.month === mk);
+    if (m) { m.net_sales += x.net_sales; m.gross_sales += x.gross_sales; m.collected += x.collected; m.bills += 1; m.items += x.units; if (m.guests != null) m.guests += x.pax; }
+    const d = ds.find((r) => r.date === x.date);
+    if (d) { d.net_sales += x.net_sales; d.gross_sales += x.gross_sales; d.collected += x.collected; d.bills += 1; d.items += x.units; }
+    bs.push({ month: mk, date: x.date, hour: x.hour, items: x.units, bill: x.collected });
+    const it = its.find((r) => r.month === mk && r.item === x.item);
+    if (it) { it.units += x.units; it.sales += x.gross_sales; } else its.push({ month: mk, item: x.item, category: x.category, units: x.units, sales: x.gross_sales });
+  }
+  return { ms, ds, bs, its };
+}
+const merged = withManual();
+export const months = merged.ms;
+export const daily = merged.ds;
+export const bills = merged.bs;
+export const items = merged.its;
+export const hourly = (hourlyRaw as Hourly[]).map((h) => ({ ...h, net_sales: h.net_sales + manualSales.filter((x) => x.date.startsWith(h.month) && x.hour === h.hour).reduce((a, x) => a + x.net_sales, 0) }));
 export const payments = paymentsRaw as Payment[];
 export const itemCosts = itemCostsRaw as ItemCost[];
 export const purchasing = purchasingRaw as Purchasing[];
