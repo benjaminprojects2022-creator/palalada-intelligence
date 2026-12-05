@@ -1,7 +1,6 @@
 import { Panel } from '../components/ui';
 import { BarChart } from '../components/charts';
-import { MONTHS, months, daily, TARGET } from '../lib/data';
-import { TargetBadge } from '../components/Target';
+import { MONTHS, months, daily } from '../lib/data';
 import { monthBase } from '../lib/metrics';
 import { controlOf, groupBillsOf } from '../lib/extra';
 import { MONTH_NAMES, MONTH_SHORT, dec, int, pct, rpK, rpM, dayLabel } from '../lib/format';
@@ -20,7 +19,7 @@ export function Annual() {
       <div className="page__intro">
         <p className="eyebrow">Annual performance · 2026 to date</p>
         <h1 className="page__title">{rpM(net)} net revenue in {MONTHS.length} months since opening</h1>
-        <p className="page__lead">August to November 2026. What guests paid (incl. tax & service) is compared with the monthly target: at least Rp 250 juta, aiming for Rp 300 juta.</p>
+        <p className="page__lead">August to November 2026. What guests paid includes tax & service; net revenue is after discounts and before tax & service.</p>
       </div>
 
       <div className="stats">
@@ -39,7 +38,6 @@ export function Annual() {
           <ul className="notes">
             <li>Best month so far: <b>{MONTH_NAMES[best.m]}</b>, {rpM(best.b.net)}.</li>
             <li>Best single day: <b>{dayLabel(bestDay.date)}</b>, {rpM(bestDay.net_sales)}.</li>
-            <li>What guests paid (incl. tax & service) reached the Rp 300jt target in {months.filter((m) => m.collected >= TARGET.goal).length} of {months.length} months; {months.filter((m) => m.collected < TARGET.min).length} months were below the Rp 250jt minimum.</li>
             <li>{int(guests)} guests served across {int(sum(months, (m) => m.days))} trading days.</li>
             <li>Purchasing averaged {pct(sum(purMonths, (r) => r.b.purchasingPct!) / purMonths.length)} of net revenue over the {purMonths.length} months with a purchasing report.</li>
           </ul>
@@ -49,17 +47,17 @@ export function Annual() {
       <Panel title="Month by month" sub="The main figures for every month in one table.">
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Month</th><th className="num">Paid by guests</th><th>Target</th><th className="num">Net revenue</th><th className="num">Per day</th><th className="num">Bills</th><th className="num">Guests</th><th className="num">Spend / guest</th><th className="num">Group bills</th><th className="num">Recipe cost</th><th className="num">Purchasing %</th><th className="num">Kitchen waste</th></tr></thead>
+            <thead><tr><th>Month</th><th className="num">Paid by guests</th><th className="num">Net revenue</th><th className="num">Per day</th><th className="num">Bills</th><th className="num">Guests</th><th className="num">Spend / guest</th><th className="num">Group bills</th><th className="num">Recipe cost</th><th className="num">Purchasing %</th><th className="num">Kitchen waste</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.m}>
-                  <td>{MONTH_SHORT[r.m]}</td><td className="num">{rpM(r.b.collected)}</td><td><TargetBadge paid={r.b.collected} /></td><td className="num">{rpM(r.b.net)}</td><td className="num">{rpM(r.b.dailyNet)}</td><td className="num">{int(r.b.bills)}</td>
+                  <td>{MONTH_SHORT[r.m]}</td><td className="num">{rpM(r.b.collected)}</td><td className="num">{rpM(r.b.net)}</td><td className="num">{rpM(r.b.dailyNet)}</td><td className="num">{int(r.b.bills)}</td>
                   <td className="num">{r.b.covers != null ? int(r.b.covers) : 'N/A'}</td><td className="num">{r.b.spendPerGuest != null ? rpK(r.b.spendPerGuest) : 'N/A'}</td>
                   <td className="num">{r.g.count}</td><td className="num">{r.b.recipePct != null ? pct(r.b.recipePct) : 'N/A'}</td>
                   <td className="num">{r.b.purchasingPct != null ? pct(r.b.purchasingPct) : 'N/A'}</td><td className="num">{r.c.kitchen_waste_kg != null ? dec(r.c.kitchen_waste_kg) + ' kg' : 'N/A'}</td>
                 </tr>
               ))}
-              <tr><td><b>Total</b></td><td className="num"><b>{rpM(sum(months, (m) => m.collected))}</b></td><td /><td className="num"><b>{rpM(net)}</b></td><td className="num">{rpM(net / sum(months, (m) => m.days))}</td><td className="num"><b>{int(bills)}</b></td><td className="num"><b>{int(guests)}</b></td><td className="num">{rpK(net / guests)}</td><td className="num"><b>{groups}</b></td><td /><td /><td /></tr>
+              <tr><td><b>Total</b></td><td className="num"><b>{rpM(sum(months, (m) => m.collected))}</b></td><td className="num"><b>{rpM(net)}</b></td><td className="num">{rpM(net / sum(months, (m) => m.days))}</td><td className="num"><b>{int(bills)}</b></td><td className="num"><b>{int(guests)}</b></td><td className="num">{rpK(net / guests)}</td><td className="num"><b>{groups}</b></td><td /><td /><td /></tr>
             </tbody>
           </table>
         </div>

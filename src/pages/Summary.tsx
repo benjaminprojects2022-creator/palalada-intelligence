@@ -1,5 +1,5 @@
-import { months, TARGET, targetState } from '../lib/data';
-import { TargetBadge, targetGap, TARGET_LINES } from '../components/Target';
+import { months } from '../lib/data';
+import { TARGET_LINES } from '../components/Target';
 import { Panel } from '../components/ui';
 import { BarChart } from '../components/charts';
 import { MONTH_NAMES, MONTH_SHORT, int, pct, rpM, rpK } from '../lib/format';
@@ -54,7 +54,7 @@ export function Summary() {
         </div>
       </section>
 
-      <Panel title="Sales against target" sub="What guests paid each month, including tax & service. Minimum Rp 250 juta, target Rp 300 juta.">
+      <Panel title="Sales against target" sub="What guests paid each month, including tax & service.">
         <BarChart
           height={260}
           colors={['var(--clay)']}
@@ -62,12 +62,11 @@ export function Summary() {
           refLines={TARGET_LINES}
           showValues={(d) => rpM(d.values[0])}
           data={months.map((m) => ({
-            key: m.month, label: MONTH_NAMES[m.month].replace(' 2026', ''), values: [m.collected], highlight: targetState(m.collected) === 'below' ? false : undefined,
-            tip: [<b key="a">{MONTH_NAMES[m.month]}</b>, `Paid by guests ${rpM(m.collected)}`, targetGap(m.collected)],
+            key: m.month, label: MONTH_NAMES[m.month].replace(' 2026', ''), values: [m.collected], 
+            tip: [<b key="a">{MONTH_NAMES[m.month]}</b>, `Paid by guests ${rpM(m.collected)}`],
           }))}
         />
-        <ul className="legend legend--inline"><li><i className="line" style={{ borderColor: 'var(--good)' }} />Rp 500 juta</li><li><i className="line" style={{ borderColor: '#D4A017' }} />Rp 300 juta (target)</li><li><i className="line" style={{ borderColor: 'var(--bad)' }} />Rp 250 juta (minimum)</li></ul>
-        <p className="note">{months.filter((m) => m.collected >= TARGET.goal).length} of {months.length} months reached Rp 300 juta; {months.filter((m) => m.collected < TARGET.min).length} were below the Rp 250 juta minimum.</p>
+        <ul className="legend legend--inline"><li><i className="line" style={{ borderColor: 'var(--good)' }} />Rp 500 juta</li><li><i className="line" style={{ borderColor: '#D4A017' }} />Rp 300 juta</li><li><i className="line" style={{ borderColor: 'var(--bad)' }} />Rp 250 juta</li></ul>
       </Panel>
 
       <Panel title="Sales each month" sub="Rp million. Dark: sales before tax & service. Light: tax and service on top, so the full bar is what guests paid.">
@@ -97,7 +96,6 @@ export function Summary() {
               <div className="month-card__sales">{rpM(m.net_sales)}</div>
               <div className="month-card__paid">before tax & service</div>
               <Change now={m.net_sales} before={p?.net_sales ?? null} />
-              <p className="month-card__vs"><TargetBadge paid={m.collected} /> {targetGap(m.collected)}</p>
               {p && <p className="month-card__vs">vs {MONTH_NAMES[p.month].replace(' 2026', '')}: {rpM(p.net_sales)}</p>}
               <dl>
                 <div><dt>Sales per day</dt><dd>{rpM(m.net_sales / m.days)}</dd></div>
@@ -144,7 +142,6 @@ export function Summary() {
           <li><b>Up / Down</b> compares a month with the month before it. Green means higher, red means lower.</li>
           <li><b>Spend per guest</b> is sales divided by the number of guests.</li>
           <li><b>M</b> means million (juta): Rp 213,1M is Rp 213,1 juta. <b>rb</b> means thousand (ribu).</li>
-          <li><b>Target</b> is for what guests paid, including tax & service: at least Rp 250 juta a month, aiming for Rp 300 juta.</li>
           <li>August was the opening month, so it was much busier than the months after it.</li>
         </ul>
       </Panel>

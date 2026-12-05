@@ -1,6 +1,6 @@
 // KPI engine. Each KPI is calculated only when its inputs exist; otherwise it carries a status
 // and the reason, and its value stays null (never zero).
-import { months, bills, items, itemCosts, purchasing, payments, daily, prevMonth, GROUP_BILL, SOURCES, CATEGORIES, TARGET } from './data';
+import { months, bills, items, itemCosts, purchasing, payments, daily, prevMonth, GROUP_BILL, SOURCES, CATEGORIES } from './data';
 
 export type Status = 'available' | 'partial' | 'na' | 'pending' | 'not_applicable';
 export type Fmt = 'rpM' | 'rpK' | 'int' | 'pct' | 'dec';
@@ -99,9 +99,6 @@ export function verifiedFacts(m: string): string[] {
     out.push(`Net revenue ${b.net >= p.net ? 'rose' : 'fell'} ${f(Math.abs((b.net / p.net - 1) * 100))}% against the prior month, to Rp ${f(b.net / 1e6)}M (Rp ${f(b.dailyNet / 1e6)}M a day).`);
     if (b.covers != null && p.covers != null) out.push(`Covers ${b.covers >= p.covers ? 'rose' : 'fell'} ${f(Math.abs((b.covers / p.covers - 1) * 100))}%, while spend per guest ${b.spendPerGuest! >= p.spendPerGuest! ? 'rose' : 'fell'} ${f(Math.abs((b.spendPerGuest! / p.spendPerGuest! - 1) * 100))}%.`);
   } else out.push(`Opening month: Rp ${f(b.net / 1e6)}M net revenue, Rp ${f(b.dailyNet / 1e6)}M a day.`);
-  out.push(b.collected >= TARGET.goal ? `Guests paid Rp ${f(b.collected / 1e6)}M including tax & service, reaching the Rp 300jt monthly target.`
-    : b.collected >= TARGET.min ? `Guests paid Rp ${f(b.collected / 1e6)}M including tax & service: above the Rp 250jt minimum, Rp ${f((TARGET.goal - b.collected) / 1e6)}M short of the Rp 300jt target.`
-    : `Guests paid Rp ${f(b.collected / 1e6)}M including tax & service, Rp ${f((TARGET.min - b.collected) / 1e6)}M below the Rp 250jt minimum (target Rp 300jt).`);
   const g = groupBills(m);
   out.push(`${g.count} group bills (above Rp 3 juta) made up ${f(g.share)}% of sales by bill value.`);
   const days = daily.filter((d) => d.month === m);
