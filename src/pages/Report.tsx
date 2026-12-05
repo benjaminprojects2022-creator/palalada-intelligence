@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon';
 import type { Status } from '../lib/metrics';
 import { monthBase, categorySales, verifiedFacts } from '../lib/metrics';
 import { items, prevMonth } from '../lib/data';
-import { menuEng, recipeByCat, suppliers, petty, groupBillsOf, setMenus, reservations, controlOf, stockInFnb } from '../lib/extra';
+import { menuEng, recipeByCat, reviews, suppliers, petty, groupBillsOf, setMenus, reservations, controlOf, stockInFnb } from '../lib/extra';
 import { MONTH_NAMES, int, pct, rpK, rpM, signed } from '../lib/format';
 
 type Sec = { title: string; status: Status; body: ReactNode };
@@ -46,7 +46,9 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
     mkt: { title: 'Groups and marketing', status: 'partial', body: <>
       <p>{g.count} group bills worth {rpM(g.value)}, {pct(g.share)} of sales by bill value. {int(sum(sets, (s) => s.units))} set menus sold.{res.length ? ` ${res.length} reservations for ${int(sum(res, (r) => r.pax))} guests.` : ''}</p>
       <p>Campaign activity and marketing spend need manager input.</p></> },
-    guest: { title: 'Guest experience', status: 'pending', body: <p>Reviews, complaints and service recovery are entered by managers. Nothing has been recorded yet.</p> },
+    guest: (() => { const rs = reviews.filter((r) => r.month === month); return { title: 'Guest experience', status: (rs.length ? 'partial' : 'pending') as Status, body: rs.length
+      ? <p>{rs.length} Google reviews this month, averaging {(rs.reduce((a, r) => a + r.rating, 0) / rs.length).toFixed(1).replace('.', ',')} out of 5. Most mentioned: {[...new Set(rs.flatMap((r) => r.praise))].slice(0, 4).join(', ').toLowerCase()}.{rs.some((r) => r.watch.length) ? ` To watch: ${rs.flatMap((r) => r.watch).join(', ').toLowerCase()}.` : ''}</p>
+      : <p>No reviews entered for this month yet.</p> }; })(),
     fin: { title: 'Tax, service charge, labour and profit', status: 'not_applicable', body: <p>Handled by Finance.</p> },
   };
   if (kind === 'monthly') return [S.exec, S.sales, S.menu, S.cost, S.purch, S.ops, S.mkt, S.guest, S.fin];
@@ -63,6 +65,7 @@ function sections(month: string, kind: 'monthly' | 'shareholder'): Sec[] {
     { title: 'Revenue', status: 'available', body: S.sales.body },
     { title: 'Cost structure', status: 'partial', body: <>{S.cost.body}{S.purch.body}</> },
     S.mkt,
+    S.guest,
     { title: 'Risks', status: 'available', body: <ul className="notes">{risks.map((r, i) => <li key={i}>{r}</li>)}</ul> },
     { title: 'Opportunities', status: 'available', body: <ul className="notes">{opps.map((r, i) => <li key={i}>{r}</li>)}</ul> },
     S.fin];

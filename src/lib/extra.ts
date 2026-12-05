@@ -78,3 +78,12 @@ export function setMenus(month: string) {
 export function promoItems(month: string) {
   return items.filter((r) => r.month === month && /promo|paket/i.test(r.item) && r.units > 0);
 }
+
+// ---------- guest reviews ----------
+import reviewsRaw from '../data/reviews.json';
+export type Review = { id: number; source: string; posted: string; month: string; rating: number; food: number | null; service: number | null; atmosphere: number | null; meal: string | null; spend: string | null; lang: string; group: string | null; items: string[]; praise: string[]; watch: string[]; summary: string };
+export const reviews = reviewsRaw as Review[];
+export function menuClassOf(item: string, month = '2026-11') {
+  for (const c of ['Food', 'Beverage', 'Coffee']) { const r = menuEng(month, c).rows.find((x) => x.item === item); if (r) return r.cls; }
+  return null;
+}

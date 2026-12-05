@@ -17,9 +17,10 @@ import { Operations } from './pages/Operations';
 import { Marketing } from './pages/Marketing';
 import { Annual } from './pages/Annual';
 import { Report } from './pages/Report';
+import { Guest } from './pages/Guest';
 
 const GROUPS: ModuleDef['group'][] = ['Overview', 'Performance', 'Operations', 'Reporting', 'Data & settings'];
-const NO_PERIOD = new Set(['summary', 'annual', 'completeness', 'import', 'settings']);
+const NO_PERIOD = new Set(['summary', 'annual', 'guest', 'completeness', 'import', 'settings']);
 
 function useRoute() {
   const read = () => (window.location.hash.replace(/^#\/?/, '') || 'summary').split('?')[0];
@@ -51,6 +52,7 @@ export function App() {
   else if (mod.id === 'inventory') page = <Inventory month={month} />;
   else if (mod.id === 'operations') page = <Operations month={month} />;
   else if (mod.id === 'marketing') page = <Marketing month={month} />;
+  else if (mod.id === 'guest') page = <Guest />;
   else if (mod.id === 'annual') page = <Annual />;
   else if (mod.id === 'monthly') page = <Report key="m" month={month} kind="monthly" />;
   else if (mod.id === 'shareholder') page = <Report key="s" month={month} kind="shareholder" />;
