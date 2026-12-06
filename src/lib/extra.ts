@@ -105,3 +105,38 @@ export function paymentsByBank(month: string) {
   }
   return [...out.values()].sort((a, b) => b.value - a.value);
 }
+
+// ---------- kitchen view: set-menu portions, dish trends, waste ----------
+import pkgRaw from '../data/package_menus.json';
+const PKG = (pkgRaw as { sets: Record<string, [string, number, string][] | string> }).sets;
+const setLines = (name: string): [string, number, string][] => { const v = PKG[name]; return typeof v === 'string' ? setLines(v) : v ?? []; };
+/** Kitchen portions that went out inside set menus in a month: dish → portions (pax × portions per pax). */
+export function setMenuPortions(month: string, station: 'Kitchen' | 'Bar' = 'Kitchen') {
+  const out = new Map<string, number>();
+  for (const r of items.filter((x) => x.month === month && x.category === 'Group package' && x.units > 0))
+    for (const [dish, per, st] of setLines(r.item)) if (st === station) out.set(dish, (out.get(dish) ?? 0) + per * r.units);
+  return out;
+}
+export const daysOf = (m: string) => months.find((x) => x.month === m)!.days;
+export function kitchenVolume(month: string) {
+  const alc = sum(items.filter((r) => r.month === month && r.category === 'Food' && !ADDON.test(r.item)), (r) => r.units);
+  const set = [...setMenuPortions(month)].filter(([d]) => !ADDON.test(d)).reduce((a, [, v]) => a + v, 0);
+  const waste = controls.find((c) => c.month === month)?.kitchen_waste_kg ?? null;
+  return { alc, set, total: alc + set, perDay: (alc + set) / daysOf(month), waste, wastePer100: waste != null ? (waste / (alc + set)) * 100 : null };
+}
+export type Trend = 'Rising' | 'Steady' | 'Easing' | 'New';
+/** A dish's share of all à la carte portions in its category, by month; the trend compares the month with the average of the two months before it.
+ *  Using share rather than raw portions keeps busy and quiet months comparable. */
+export function dishTrend(item: string, category: string, month: string, ms: string[]) {
+  const share = ms.map((m) => {
+    const all = sum(items.filter((x) => x.month === m && x.category === category && !ADDON.test(x.item)), (x) => x.units);
+    const r = items.find((x) => x.month === m && x.item === item);
+    return r && all ? (r.units / all) * 100 : 0;
+  });
+  const i = ms.indexOf(month);
+  const base = ms.slice(Math.max(1, i - 2), i).map((m) => share[ms.indexOf(m)]).filter((v) => v > 0);
+  const avg = base.length ? base.reduce((a, b) => a + b, 0) / base.length : 0;
+  const cur = share[i];
+  const trend: Trend = !avg ? 'New' : cur >= avg * 1.15 ? 'Rising' : cur <= avg * 0.85 ? 'Easing' : 'Steady';
+  return { share, trend };
+}

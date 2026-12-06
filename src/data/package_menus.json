@@ -1,0 +1,9 @@
+{
+ "source": "Group Package costing sheet (version of 3 October 2026), portions per pax",
+ "sets": {
+  "Serai Wangi Set": [["Nasi Ketel Cakalang", 1, "Kitchen"], ["Es Campur", 0.5, "Bar"], ["Teh Manis Es", 1, "Bar"]],
+  "Kunyit Emas Set": [["Tahu Isi", 0.3, "Kitchen"], ["Soto Ambengan", 0.5, "Kitchen"], ["Gado Gado", 0.3, "Kitchen"], ["Nasi Ketel Cakalang", 1, "Kitchen"], ["Pisang Goreng Sambal Roa", 0.3, "Kitchen"], ["Es Campur", 0.5, "Bar"], ["Teh Manis Es", 1, "Bar"]],
+  "Pala Banda Set": [["Tahu Isi", 0.4, "Kitchen"], ["Bakwan Jagung", 0.3, "Kitchen"], ["Oseng Kecipir", 0.3, "Kitchen"], ["Gado Gado", 0.3, "Kitchen"], ["Ayam Kalasan", 0.4, "Kitchen"], ["Sate Tuna", 0.3, "Kitchen"], ["Iga Sapi Bakar", 0.4, "Kitchen"], ["Soto Ambengan", 0.5, "Kitchen"], ["Pisang Goreng Sambal Roa", 0.3, "Kitchen"], ["Nasi Putih", 1, "Kitchen"], ["Es Cendol", 0.5, "Bar"], ["Teh Manis Es", 1, "Bar"]],
+  "Special Event 450K++": "Pala Banda Set"
+ }
+}

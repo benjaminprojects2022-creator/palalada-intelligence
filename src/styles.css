@@ -265,3 +265,4 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .hero-total__v2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; color: var(--cocoa); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .month-card__paid { font-size: 13px; color: var(--ink-soft); } .month-card__paid b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .table td.is-cur { font-weight: 700; }
+.section-title { font-family: var(--serif); font-size: 1.5rem; margin: 30px 0 14px; color: var(--ink); }
