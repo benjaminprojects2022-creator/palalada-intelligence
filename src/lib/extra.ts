@@ -21,6 +21,8 @@ export const netOf = (m: string) => months.find((x) => x.month === m)!.net_sales
 
 // ---------- menu engineering ----------
 export const ADDON = /^(sambal|extra|add |oat milk|nasi putih|nasi uduk ala carte|nasi kecombrang|kerupuk|take away|keripik|kacang)/i;
+/** Display names for the three menu groups (internal keys stay Star / Plowhorse / Puzzle). */
+export const GROUP_NAME = { Star: 'Signature', Plowhorse: 'Crowd favourite', Puzzle: 'Hidden gem' } as const;
 export type EngRow = { item: string; category: string; units: number; sales: number; price: number; hpp: number; cm: number; costPct: number; totalCm: number; mix: number; cls: 'Star' | 'Plowhorse' | 'Puzzle' };
 
 /** Menu engineering (Kasavana–Smith thresholds): popular when share of portions ≥ 70% of an equal share; high margin when CM ≥ the weighted average CM.

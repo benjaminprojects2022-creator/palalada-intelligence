@@ -1,7 +1,7 @@
 import { Panel } from '../components/ui';
 import { HBars } from '../components/charts';
 import { MONTHS } from '../lib/data';
-import { reviews, menuClassOf } from '../lib/extra';
+import { reviews, menuClassOf, GROUP_NAME } from '../lib/extra';
 import { MONTH_NAMES, MONTH_SHORT, dec, pct } from '../lib/format';
 
 const avg = (xs: (number | null)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
@@ -43,8 +43,8 @@ export function Guest() {
             {watch.length ? <ul className="notes">{watch.map(([t, c]) => <li key={t}>{t} <small>({c})</small></li>)}</ul> : <p className="note">None so far.</p>}
           </Panel>
           <Panel title="Dishes named in reviews" sub="With their menu-engineering group for November.">
-            <ul className="notes">{items.map((i) => { const c = menuClassOf(i); return <li key={i}>{i} <small>({itemCount.get(i)})</small> {c && <span className={`cls cls--${c}`}>{c}</span>}</li>; })}</ul>
-            <p className="note">Oseng Kecipir is praised in two reviews but sells little: a candidate for staff to recommend. Rujak Buah is also a Puzzle with a strong review. Iga Sapi Bakar and Rendang drew the one low rating (overcooked, dry): worth a recipe and consistency check.</p>
+            <ul className="notes">{items.map((i) => { const c = menuClassOf(i); return <li key={i}>{i} <small>({itemCount.get(i)})</small> {c && <span className={`cls cls--${c}`}>{GROUP_NAME[c]}</span>}</li>; })}</ul>
+            <p className="note">Oseng Kecipir and Rujak Buah are hidden gems that guests praise by name: good dishes for staff to recommend.</p>
           </Panel>
         </div>
       </div>

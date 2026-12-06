@@ -130,7 +130,7 @@ export function Quadrant({ points, xLine, yLine, color }: {
   const h = 320, m = { t: 14, r: 12, b: 34, l: 46 };
   const x = scaleLinear().domain([0, Math.max(...points.map((p) => p.x), xLine) * 1.08]).nice().range([m.l, w - m.r]);
   const y = scaleLinear().domain([Math.min(0, ...points.map((p) => p.y)), Math.max(...points.map((p) => p.y), yLine) * 1.08]).nice().range([h - m.b, m.t]);
-  const lab = ['Puzzle', 'Star', '', 'Plowhorse'];
+  const lab = ['Hidden gems', 'Signature', '', 'Crowd favourites'];
   return (
     <div className="chart" ref={ref} onMouseLeave={() => setTip(null)}>
       <svg width={w} height={h} role="img" aria-label="Menu engineering matrix">
@@ -139,7 +139,7 @@ export function Quadrant({ points, xLine, yLine, color }: {
         <line x1={x(xLine)} x2={x(xLine)} y1={m.t} y2={h - m.b} className="refline" />
         <line x1={m.l} x2={w - m.r} y1={y(yLine)} y2={y(yLine)} className="refline" />
         {[[m.l + 6, m.t + 12, 'start'], [w - m.r - 6, m.t + 12, 'end'], [m.l + 6, h - m.b - 8, 'start'], [w - m.r - 6, h - m.b - 8, 'end']].map(([px, py, a], i) => (
-          <text key={i} x={px as number} y={py as number} textAnchor={a as 'start' | 'end'} className="quad__lab">{lab[i] && `${lab[i]}s`}</text>
+          <text key={i} x={px as number} y={py as number} textAnchor={a as 'start' | 'end'} className="quad__lab">{lab[i]}</text>
         ))}
         <text x={(m.l + w - m.r) / 2} y={h - 4} textAnchor="middle" className="axis">Share of portions sold →</text>
         {points.map((p) => (
