@@ -1,5 +1,5 @@
 import { months } from '../lib/data';
-import { TARGET_LINES } from '../components/Target';
+import { REFERENCE_LINES } from '../components/RefLines';
 import { Panel } from '../components/ui';
 import { BarChart } from '../components/charts';
 import { MONTH_NAMES, MONTH_SHORT, int, pct, rpM, rpK } from '../lib/format';
@@ -59,7 +59,7 @@ export function Summary() {
           height={260}
           colors={['var(--clay)']}
           yFormat={(v) => int(v / 1e6)}
-          refLines={TARGET_LINES}
+          refLines={REFERENCE_LINES}
           showValues={(d) => rpM(d.values[0])}
           data={months.map((m) => ({
             key: m.month, label: MONTH_NAMES[m.month].replace(' 2026', ''), values: [m.collected], 
