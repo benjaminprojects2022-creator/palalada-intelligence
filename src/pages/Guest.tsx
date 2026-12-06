@@ -38,7 +38,7 @@ export function Guest() {
         <Panel title="What guests praise" sub="Number of reviews mentioning each point.">
           <HBars rows={praise.map(([t, c]) => ({ label: t, value: c, display: `${c}` }))} />
         </Panel>
-        <div style={{ display: 'grid', gap: 18 }}>
+        <div className="stack">
           <Panel title="Things to watch" sub="Points that held a rating back or came up as a concern.">
             {watch.length ? <ul className="notes">{watch.map(([t, c]) => <li key={t}>{t} <small>({c})</small></li>)}</ul> : <p className="note">None so far.</p>}
           </Panel>

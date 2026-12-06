@@ -83,7 +83,7 @@ export function Sales({ month }: { month: string }) {
         right={<Segmented<Cat> label="Category" value={cat} onChange={setCat} options={[{ value: 'Food', label: 'Food' }, { value: 'Beverage', label: 'Beverage' }, { value: 'Coffee', label: 'Coffee' }]} />}
       >
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--nums2">
             <thead><tr><th>#</th><th>Item</th><th>Sold</th><th>Sales</th><th>Avg price</th><th>Prior month</th></tr></thead>
             <tbody>
               {top.map((r, i) => {

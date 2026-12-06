@@ -34,7 +34,7 @@ export function MenuEng({ month }: { month: string }) {
         <p className="page__lead">Each menu item with a recipe cost (HPP) is placed by how often it sells and how much it earns per portion after ingredient cost. Prices are the average actually charged in the POS, before discounts. Add-ons such as sambal and extra rice are left out.</p>
       </div>
 
-      <div className="no-print" style={{ marginBottom: 16 }}>
+      <div className="no-print">
         <Segmented<Cat> label="Category" value={cat} onChange={setCat} options={[{ value: 'Food', label: 'Food' }, { value: 'Beverage', label: 'Beverage' }, { value: 'Coffee', label: 'Coffee' }]} />
       </div>
 
@@ -118,7 +118,7 @@ export function MenuEng({ month }: { month: string }) {
         const count = (t: Trend) => rowsT.filter((x) => x.t.trend === t).length;
         return (
           <Panel title={`${cat} trends, month by month`} sub={`Portions sold each month, à la carte. The trend looks at each dish's share of all ${cat.toLowerCase()} orders, so busy and quiet months compare fairly: this month against the two months before (August, the opening month, is not used as a base).`}>
-            <p className="note" style={{ marginTop: 0 }}><span className="cls cls--Star">Rising</span> {count('Rising')} &nbsp; <span className="cls cls--Plowhorse">Steady</span> {count('Steady')} &nbsp; <span className="cls cls--Puzzle">Easing</span> {count('Easing')}{count('New') ? <> &nbsp; <span className="cls cls--Plowhorse">New</span> {count('New')}</> : null}</p>
+            <p className="chips"><span className="cls cls--Star">Rising</span> {count('Rising')} &nbsp; <span className="cls cls--Plowhorse">Steady</span> {count('Steady')} &nbsp; <span className="cls cls--Puzzle">Easing</span> {count('Easing')}{count('New') ? <> &nbsp; <span className="cls cls--Plowhorse">New</span> {count('New')}</> : null}</p>
             <div className="table-wrap">
               <table className="table">
                 <thead><tr><th>Item</th>{ms.map((m) => <th key={m} className="num">{MONTH_SHORT[m]}</th>)}<th>Share of orders</th><th>Trend</th></tr></thead>
@@ -142,7 +142,7 @@ export function MenuEng({ month }: { month: string }) {
             <div className="grid-2">
               <ul className="notes">{praised.map(([i, n]) => { const c = cls(i); return <li key={i}>{i} <small>({n} {n === 1 ? 'review' : 'reviews'})</small> {c && <span className={`cls cls--${c}`}>{GROUP_NAME[c]}</span>}</li>; })}</ul>
               <div>
-                <p className="note" style={{ marginTop: 0 }}>Other comments on dishes, for the kitchen to look at:</p>
+                <p className="note note--lead">Other comments on dishes, for the kitchen to look at:</p>
                 <ul className="notes">{comments.map((r) => <li key={r.id}>{r.watch.filter((w) => !/price/i.test(w)).join('; ')} <small>({r.posted})</small></li>)}</ul>
                 <p className="note">Most mentioned overall: food taste in {reviews.filter((r) => r.praise.includes('Food taste')).length} of {reviews.length} reviews, presentation in {reviews.filter((r) => r.praise.includes('Presentation')).length}.</p>
               </div>

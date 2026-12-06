@@ -85,7 +85,7 @@ export function executiveKpis(m: string): Kpi[] {
     k({ id: 'spg', label: 'Spend per guest', value: b.spendPerGuest, pv: p?.spendPerGuest, fmt: 'rpK', status: b.spendPerGuest == null ? 'na' : 'available', source: SOURCES.covers, better: 'up' }),
     k({ id: 'group', label: 'Group bills share', value: b.groupShare, pv: p?.groupShare, fmt: 'pct', status: 'available', source: SOURCES.trx, better: 'up', note: 'Bills above Rp 3 juta (incl. tax & service), share of all bill value' }, 'pts'),
     k({ id: 'recipe', label: 'F&B cost (recipe)', value: b.recipePct, pv: p?.recipePct, fmt: 'pct', status: 'partial', source: SOURCES.hpp, better: 'down', note: `Theoretical cost; covers ${Math.round(b.recipeCoverage)}% of F&B sales` }, 'pts'),
-    k({ id: 'purch', label: 'Purchasing / net revenue', value: b.purchasingPct, pv: p?.purchasingPct, fmt: 'pct', status: b.purchasingPct == null ? 'na' : 'available', source: SOURCES.purch, better: 'down', note: b.purchasingPct == null ? 'No purchasing report for this month' : 'Supplier invoices + petty cash' }, 'pts'),
+    k({ id: 'purch', label: 'Purchasing % of net', value: b.purchasingPct, pv: p?.purchasingPct, fmt: 'pct', status: b.purchasingPct == null ? 'na' : 'available', source: SOURCES.purch, better: 'down', note: b.purchasingPct == null ? 'No purchasing report for this month' : 'Supplier invoices + petty cash' }, 'pts'),
   ];
 }
 

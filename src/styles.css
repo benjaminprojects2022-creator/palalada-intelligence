@@ -266,3 +266,98 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
 .month-card__paid { font-size: 13px; color: var(--ink-soft); } .month-card__paid b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .table td.is-cur { font-weight: 700; }
 .section-title { font-family: var(--serif); font-size: 1.5rem; margin: 30px 0 14px; color: var(--ink); }
+
+/* =========================================================
+   Spacing system: one 4-px scale used everywhere, so every
+   gap between blocks, inside cards and in tables lines up.
+   ========================================================= */
+:root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --pad: 24px; }
+@media (max-width: 720px) { :root { --pad: 18px; } }
+
+.content { padding: var(--s6) 0 var(--s7); max-width: 1360px; width: 100%; margin: 0 auto; }
+.page { gap: var(--s5); }
+.page > * { margin-top: 0; margin-bottom: 0; }
+.page__intro { display: flex; flex-direction: column; gap: var(--s2); padding-bottom: var(--s2); }
+.page__intro > * { margin: 0; }
+.eyebrow { margin: 0; }
+.page__title { line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
+.page__lead { margin: 0; line-height: 1.6; text-wrap: pretty; }
+
+/* grids */
+.grid-2 { gap: var(--s5); align-items: stretch; }
+.stats, .kpis { gap: var(--s4); }
+.stack { display: grid; gap: var(--s5); align-content: start; }
+
+/* cards */
+.panel { padding: var(--pad); display: flex; flex-direction: column; }
+.panel__head { margin-bottom: var(--s5); gap: var(--s2) var(--s4); }
+.panel__title { font-size: 18px; line-height: 1.3; }
+.panel__sub { margin: var(--s1) 0 0; font-size: 13.5px; line-height: 1.55; }
+.panel > .note:last-child, .panel > .legend:last-child { margin-bottom: 0; }
+
+.stat { padding: 18px 20px; gap: var(--s1); justify-content: flex-start; }
+.stat span { line-height: 1.3; }
+.stat b { line-height: 1.15; margin: 2px 0; }
+.stat small { line-height: 1.45; }
+
+.kpi { padding: 18px 20px; }
+
+/* text blocks */
+.note { margin: var(--s4) 0 0; font-size: 13px; line-height: 1.6; text-wrap: pretty; }
+.note--lead { margin: 0 0 var(--s3); }
+.notes { gap: var(--s3); line-height: 1.55; }
+.notes small { display: inline-block; margin-top: var(--s1); line-height: 1.5; }
+.callout { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin: 0 0 var(--s4); font-size: 13px; color: var(--ink-soft); }
+.chips .cls { margin-right: var(--s1); }
+.section-title { margin: var(--s5) 0 0; padding-top: var(--s5); border-top: 1px solid var(--line); font-size: 1.6rem; }
+
+/* legends */
+.legend { margin-top: var(--s4); }
+.legend--inline { margin-top: var(--s4); gap: var(--s2) var(--s5); }
+.panel__head .legend--inline { margin-top: 0; }
+
+/* horizontal bars */
+.hbars { gap: var(--s4); }
+
+/* tables */
+.table { font-size: 14px; line-height: 1.45; }
+.table th { padding: 10px 14px; vertical-align: bottom; }
+.table td { padding: 12px 14px; vertical-align: middle; }
+.table th:first-child, .table td:first-child { padding-left: 4px; }
+.table th:last-child, .table td:last-child { padding-right: 4px; }
+.table td small { color: var(--ink-soft); }
+.table-wrap { margin: 0 -4px; padding: 0 4px; }
+
+/* charts sit with even space above their legend */
+.chart { margin-top: var(--s1); }
+
+/* sales summary */
+.hero-total { gap: var(--s5) var(--s7); padding: clamp(24px, 3vw, 36px); }
+.hero-total__main { gap: var(--s1); }
+.hero-total__k--second { margin-top: var(--s5); }
+.hero-total__facts { gap: var(--s5) var(--s6); }
+.hero-total__facts div { gap: 2px; }
+.month-cards { gap: var(--s4); }
+.month-card { padding: 20px; gap: var(--s2); }
+.month-card dl { margin-top: var(--s2); padding-top: var(--s3); gap: var(--s3) var(--s3); }
+
+/* reading width for long text */
+.notes, .note { max-width: 72rem; }
+
+@media (max-width: 720px) {
+  .page { gap: var(--s4); }
+  .grid-2 { gap: var(--s4); }
+  .stats, .kpis { gap: var(--s3); }
+  .stat { padding: 14px 16px; }
+  .table th { padding: 8px 10px; } .table td { padding: 10px 10px; }
+  .content { padding-top: var(--s5); }
+}
+/* nine headline cards sit as a clean 3 × 3 */
+@media (min-width: 900px) { .kpis--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .kpis--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* number columns line up on the right */
+.table--nums th:not(:first-child), .table--nums td:not(:first-child),
+.table--nums2 th:nth-child(n+3), .table--nums2 td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+.table td.num, .table th.num, .table--nums td:not(:first-child), .table--nums2 td:nth-child(n+3) { white-space: nowrap; }
+.kpi__label, .kpi span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

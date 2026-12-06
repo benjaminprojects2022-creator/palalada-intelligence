@@ -42,7 +42,7 @@ export function Summary() {
           <span className="hero-total__k">Total paid by guests · incl. tax & service</span>
           <span className="hero-total__v">{rpB(paid)}</span>
           <span className="hero-total__s">Rp {new Intl.NumberFormat('id-ID').format(Math.round(paid))}</span>
-          <span className="hero-total__k" style={{ marginTop: 18 }}>Sales before tax & service · after discounts</span>
+          <span className="hero-total__k hero-total__k--second">Sales before tax & service · after discounts</span>
           <span className="hero-total__v2">{rpB(total)}</span>
           <span className="hero-total__s">Rp {new Intl.NumberFormat('id-ID').format(Math.round(total))}</span>
         </div>
@@ -110,7 +110,7 @@ export function Summary() {
 
       <Panel title="Month against month" sub="Each row compares a month with the one before it.">
         <div className="table-wrap">
-          <table className="table table--plain">
+          <table className="table table--plain table--nums">
             <thead><tr><th>Month</th><th>Paid by guests</th><th>Sales before tax & service</th><th>Change in sales</th><th>Guests</th><th>Change in guests</th><th>Spend per guest</th></tr></thead>
             <tbody>
               {months.map((m, i) => {

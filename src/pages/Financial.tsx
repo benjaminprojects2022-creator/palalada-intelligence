@@ -26,7 +26,7 @@ export function Financial({ month }: { month: string }) {
     { id: 'disc', label: 'Discounts', value: disc, prev: pDisc, change: chg(disc, pDisc), fmt: 'rpM', status: 'available', better: 'down', source: 'iSeller POS sales', note: `${pct((disc / mo.gross_sales) * 100)} of gross sales` },
     { id: 'net', label: 'Net revenue', value: mo.net_sales, prev: p?.mo.net_sales, change: chg(mo.net_sales, p?.mo.net_sales), fmt: 'rpM', status: 'available', better: 'up', source: 'iSeller POS sales', note: 'Penjualan Bersih: after discounts' },
     { id: 'pur', label: 'Purchasing', value: f.pur, prev: p?.pur, change: chg(f.pur, p?.pur), fmt: 'rpM', status: f.pur == null ? 'na' : 'available', better: 'down', source: 'Supplier invoices + petty cash', note: f.pur == null ? 'No purchasing report for this month' : 'Food, beverage, non-food and equipment bought in the month' },
-    { id: 'purpct', label: 'Purchasing / net revenue', value: f.purPct, prev: p?.purPct, change: f.purPct != null && p?.purPct != null ? f.purPct - p.purPct : null, changeUnit: 'pts', fmt: 'pct', status: f.purPct == null ? 'na' : 'available', better: 'down', source: 'Supplier invoices + petty cash', note: 'Purchasing is not consumption: stock on hand can move it' },
+    { id: 'purpct', label: 'Purchasing % of net', value: f.purPct, prev: p?.purPct, change: f.purPct != null && p?.purPct != null ? f.purPct - p.purPct : null, changeUnit: 'pts', fmt: 'pct', status: f.purPct == null ? 'na' : 'available', better: 'down', source: 'Supplier invoices + petty cash', note: 'Purchasing is not consumption: stock on hand can move it' },
   ];
 
   const build = [
@@ -43,7 +43,7 @@ export function Financial({ month }: { month: string }) {
         <p className="page__lead">Revenue from the POS and purchasing from the outlet's own reports. PB1 tax, service charge, labour, utilities, rent and profit are handled by Finance and are not part of this app.</p>
       </div>
 
-      <div className="kpis">{kpis.map((k) => <KpiCard key={k.id} k={k} />)}</div>
+      <div className={`kpis ${kpis.length === 5 ? "kpis--5" : ""}`}>{kpis.map((k) => <KpiCard key={k.id} k={k} />)}</div>
 
       <Panel title="From gross sales to net revenue" sub="Discounts given this month.">
         <HBars rows={build} />
@@ -51,7 +51,7 @@ export function Financial({ month }: { month: string }) {
 
       <Panel title="Month by month" sub="Revenue and purchasing for each month since opening.">
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--nums">
             <thead><tr><th>Month</th><th>Gross sales</th><th>Net revenue</th><th>Purchasing</th><th>% of net</th></tr></thead>
             <tbody>
               {MONTHS.map((m) => {

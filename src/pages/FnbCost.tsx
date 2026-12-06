@@ -18,7 +18,7 @@ export function FnbCost({ month }: { month: string }) {
   const kpis: Kpi[] = [
     { id: 'rc', label: 'Recipe food & beverage cost', value: all.pct, prev: prc?.pct, change: chgPts(all.pct, prc?.pct), changeUnit: 'pts', fmt: 'pct', status: 'partial', better: 'down', source: 'HPP × portions sold', note: `Covers ${pct(all.coverage ?? 0)} of food, beverage, coffee and set-menu sales` },
     { id: 'si', label: 'F&B stock received / net revenue', value: si.pct, prev: psi?.pct, change: chgPts(si.pct, psi?.pct), changeUnit: 'pts', fmt: 'pct', status: 'available', better: 'down', source: 'iSeller stock-in', note: `${rpM(si.total)} of ingredients and drinks received` },
-    { id: 'pur', label: 'Purchasing / net revenue', value: purPct, prev: ppurPct, change: chgPts(purPct, ppurPct), changeUnit: 'pts', fmt: 'pct', status: purPct == null ? 'na' : 'available', better: 'down', source: 'Supplier invoices + petty cash', note: 'Includes non-food and equipment' },
+    { id: 'pur', label: 'Purchasing % of net', value: purPct, prev: ppurPct, change: chgPts(purPct, ppurPct), changeUnit: 'pts', fmt: 'pct', status: purPct == null ? 'na' : 'available', better: 'down', source: 'Supplier invoices + petty cash', note: 'Includes non-food and equipment' },
     { id: 'cogs', label: 'Actual food & beverage cost (COGS)', value: null, fmt: 'pct', status: 'na', source: 'Needs stock values', note: 'Stock counts have quantities but no prices yet' },
   ];
 
@@ -30,7 +30,7 @@ export function FnbCost({ month }: { month: string }) {
         <p className="page__lead">Three views of cost, each from a different source. Recipe cost is what the dishes should cost; stock received and purchasing are what came in. None of them is actual consumption yet: that needs priced stock counts at the start and end of each month.</p>
       </div>
 
-      <div className="kpis">{kpis.map((k) => <KpiCard key={k.id} k={k} />)}</div>
+      <div className={`kpis ${kpis.length === 5 ? "kpis--5" : ""}`}>{kpis.map((k) => <KpiCard key={k.id} k={k} />)}</div>
 
       <div className="grid-2">
         <Panel title="Recipe cost by category" sub="HPP × portions sold, over the sales of those same items.">

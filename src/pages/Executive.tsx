@@ -25,7 +25,7 @@ export function Executive({ month }: { month: string }) {
         <h1 className="page__title">Net revenue {rpM(b.net)}, {int(b.bills)} bills, {b.covers != null ? `${int(b.covers)} pax` : 'pax not recorded'}</h1>
       </div>
 
-      <div className="kpis">
+      <div className="kpis kpis--3">
         {kpis.map((k) => <KpiCard key={k.id} k={k} />)}
       </div>
 
