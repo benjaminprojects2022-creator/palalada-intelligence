@@ -54,7 +54,7 @@ export function Summary() {
         </div>
       </section>
 
-      <Panel title="Sales against target" sub="What guests paid each month, including tax & service.">
+      <Panel title="Total Paid by Guests" sub="What guests paid each month, including tax & service.">
         <BarChart
           height={260}
           colors={['var(--clay)']}
